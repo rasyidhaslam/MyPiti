@@ -884,23 +884,31 @@ document.getElementById("accountForm").addEventListener("submit", e => {
   } else accounts = old;
 });
 
-function refreshAccountOptions() {
-  document.querySelectorAll(".account-select").forEach(select => {
-    const current = select.value;
-    select.replaceChildren();
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "-- Pilih akun --";
-    select.appendChild(first);
+function fillAccountSelect(select) {
+  if (!select) return;
+  const current = select.value;
+  select.replaceChildren();
 
-    accounts.forEach(a => {
-      const option = document.createElement("option");
-      option.value = a.id;
-      option.textContent = a.code + " - " + a.name;
-      select.appendChild(option);
-    });
-    select.value = current;
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "-- Pilih akun --";
+  select.appendChild(first);
+
+  accounts.forEach(a => {
+    const option = document.createElement("option");
+    option.value = String(a.id);
+    option.textContent = a.code + " - " + a.name;
+    select.appendChild(option);
   });
+
+  if (accounts.some(a => String(a.id) === current)) select.value = current;
+  else select.value = "";
+}
+
+function refreshAccountOptions() {
+  document.querySelectorAll(".account-select").forEach(fillAccountSelect);
+  fillAccountSelect(document.getElementById("dashDebitAccount"));
+  fillAccountSelect(document.getElementById("dashCreditAccount"));
 }
 
 
@@ -1939,6 +1947,8 @@ function renderAllData() {
   renderBalanceSheet();
   updateBackupSummary();
   updateTotals();
+  // Isi ulang dropdown setelah data COA dari cloud selesai dimuat.
+  refreshAccountOptions();
   refreshCycleAccountOptions();
   renderCycles();
   updateDashboardJournalTools();
@@ -1948,14 +1958,10 @@ const dashDateInput = document.getElementById("dashDate");
 if (dashDateInput && !dashDateInput.value) dashDateInput.value = new Date().toISOString().slice(0,10);
 // Form transaksi cepat pada dashboard terhubung ke form Jurnal Umum yang tervalidasi.
 function updateDashboardJournalTools() {
-  const debitSel = document.getElementById("dashDebitAccount");
-  const creditSel = document.getElementById("dashCreditAccount");
-  const source = document.querySelector("#journalLines .account-select");
-  if (source && debitSel && creditSel) {
-    const options = [...source.options].map(o => `<option value="${o.value.replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}">${o.textContent}</option>`).join("");
-    if (debitSel.innerHTML !== options) debitSel.innerHTML = options;
-    if (creditSel.innerHTML !== options) creditSel.innerHTML = options;
-  }
+  // Isi dropdown dashboard langsung dari COA, tidak bergantung pada
+  // dropdown jurnal yang mungkin dibuat sebelum data cloud selesai dimuat.
+  fillAccountSelect(document.getElementById("dashDebitAccount"));
+  fillAccountSelect(document.getElementById("dashCreditAccount"));
   const body = document.getElementById("dashRecentJournals");
   if (body && Array.isArray(journals)) {
     const recent = [...journals].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
