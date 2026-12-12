@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -496,6 +495,34 @@ body.authenticated #cloudAccountBar{display:block !important}
   <div class="dash-monthly-head"><div><h3>Ringkasan jurnal bulanan</h3><p class="muted">Total nilai debit jurnal yang tercatat per bulan.</p></div><span class="dash-monthly-icon">▥</span></div>
   <div id="dashMonthlySummary" class="dash-monthly-content"><p class="muted">Ringkasan akan tampil setelah data jurnal dimuat.</p></div>
 </div>
+<div class="dash-section-title">
+  <h3>Analisis Keuangan</h3>
+  <span class="muted">Berdasarkan Jurnal Umum</span>
+</div>
+
+<div class="panel">
+  <h3>Arus Kas 2 Mingguan</h3>
+  <p class="muted">Pendapatan dan beban setiap periode 14 hari, dimulai Senin.</p>
+  <div style="position:relative;height:280px">
+    <canvas id="cashflowChart"></canvas>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Pengeluaran per Kategori</h3>
+  <p class="muted" id="expenseChartPeriod">Pengeluaran periode berjalan.</p>
+  <div style="position:relative;height:280px">
+    <canvas id="expenseChart"></canvas>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Net Profit Margin (NPM)</h3>
+  <p class="muted">Tren persentase laba bersih terhadap pendapatan.</p>
+  <div style="position:relative;height:280px">
+    <canvas id="npmChart"></canvas>
+  </div>
+</div>
 <div class="dash-section-title"><h3>Catat transaksi</h3><span class="muted">Jurnal double-entry</span></div>
 <div class="dash-journal">
   <p class="muted" style="margin-top:0">Isi transaksi di sini. Transaksi akan diteruskan ke form Jurnal Umum agar debit-kredit diperiksa sebelum disimpan.</p>
@@ -530,6 +557,7 @@ body.authenticated #cloudAccountBar{display:block !important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 const SUPABASE_URL = "https://gprvpxsmtjmxfxpdangv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0A97xGjyxBv1Y-VO84sL3g_483XWU4F";
@@ -1293,7 +1321,7 @@ renderBalanceSheet();
 updateDashboardSummary();
 refreshCycleAccountOptions();
 renderCycles();
-  
+renderDashboardCharts();
 
 function exportReportsExcel() {
   const status = document.getElementById("exportReportMessage");
@@ -1953,6 +1981,8 @@ function renderAllData() {
   renderCycles();
   updateDashboardJournalTools();
   renderDashboardMonthlySummary();
+  renderDashboardCharts();
+  updateDashboardSummary();
 }
 const dashDateInput = document.getElementById("dashDate");
 if (dashDateInput && !dashDateInput.value) dashDateInput.value = new Date().toISOString().slice(0,10);
@@ -2046,6 +2076,285 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     document.getElementById("authWrap").style.display = "block";
   }
 })();
+
+// ==========================================
+// DASHBOARD ANALYTICS - SIKLUSKU
+// Sumber data: COA dan Jurnal Umum
+// ==========================================
+
+let cashflowChartInstance = null;
+let expenseChartInstance = null;
+let npmChartInstance = null;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Periode dua mingguan dengan titik awal Senin.
+// 5 Januari 1970 merupakan hari Senin.
+const BIWEEKLY_ANCHOR = Date.UTC(1970, 0, 5);
+
+function parseJournalDate(date) {
+  const parts = String(date || "").split("-").map(Number);
+  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
+    return NaN;
+  }
+  return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+}
+
+function getBiweeklyStart(timestamp) {
+  const periodIndex = Math.floor(
+    (timestamp - BIWEEKLY_ANCHOR) / (14 * DAY_MS)
+  );
+
+  return BIWEEKLY_ANCHOR + periodIndex * 14 * DAY_MS;
+}
+
+function formatPeriod(start) {
+  const end = start + 13 * DAY_MS;
+  const a = new Date(start);
+  const b = new Date(end);
+
+  const fmt = d => d.toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "short",
+    timeZone: "UTC"
+  });
+
+  return fmt(a) + " - " + fmt(b);
+}
+
+function getAnalyticsData() {
+  const accountMap = new Map(
+    accounts.map(a => [String(a.id), a])
+  );
+
+  const periods = new Map();
+
+  const validJournals = journals.filter(j => {
+    const isClosing = j.closing ||
+      String(j.ref || "").startsWith("PENUTUP-");
+
+    return !isClosing && Number.isFinite(
+      parseJournalDate(j.date)
+    );
+  });
+
+  validJournals.forEach(journal => {
+    const timestamp = parseJournalDate(journal.date);
+    const periodStart = getBiweeklyStart(timestamp);
+
+    const key = String(periodStart);
+
+    if (!periods.has(key)) {
+      periods.set(key, {
+        start: periodStart,
+        revenue: 0,
+        expense: 0,
+        categories: {}
+      });
+    }
+
+    const period = periods.get(key);
+
+    (journal.lines || []).forEach(line => {
+      const account = accountMap.get(String(line.accountId));
+
+      if (!account) return;
+
+      const debit = Number(line.debit) || 0;
+      const credit = Number(line.credit) || 0;
+      const group = String(account.group || "").toLowerCase();
+
+      if (group.includes("pendapatan")) {
+        period.revenue += credit - debit;
+      }
+
+      if (group.includes("beban")) {
+        const amount = debit - credit;
+
+        period.expense += amount;
+
+        if (amount > 0) {
+          period.categories[account.name] =
+            (period.categories[account.name] || 0) + amount;
+        }
+      }
+    });
+  });
+
+  return [...periods.values()]
+    .sort((a, b) => a.start - b.start);
+}
+
+function renderDashboardCharts() {
+  const cashCanvas = document.getElementById("cashflowChart");
+  const expenseCanvas = document.getElementById("expenseChart");
+  const npmCanvas = document.getElementById("npmChart");
+
+  if (!cashCanvas || !expenseCanvas || !npmCanvas) return;
+  if (typeof Chart === "undefined") return;
+
+  const periods = getAnalyticsData();
+
+  // Ambil enam periode terakhir.
+  const latest = periods.slice(-6);
+
+  const labels = latest.map(p => formatPeriod(p.start));
+
+  // 1. ARUS KAS / PENDAPATAN DAN BEBAN
+  if (cashflowChartInstance) cashflowChartInstance.destroy();
+
+  cashflowChartInstance = new Chart(cashCanvas, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Pendapatan",
+          data: latest.map(p => Math.max(0, p.revenue)),
+          backgroundColor: "#397b67",
+          borderRadius: 6
+        },
+        {
+          label: "Beban",
+          data: latest.map(p => Math.max(0, p.expense)),
+          backgroundColor: "#e6a36f",
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: {
+          callbacks: {
+            label: context =>
+              context.dataset.label + ": " +
+              rupiah(context.raw)
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: value =>
+              "Rp" + Number(value).toLocaleString("id-ID")
+          }
+        }
+      }
+    }
+  });
+
+  // Periode berjalan: dua minggu yang mencakup hari ini.
+  const currentStart = getBiweeklyStart(
+    parseJournalDate(localDate())
+  );
+
+  const currentPeriod = periods.find(
+    p => p.start === currentStart
+  );
+
+  // 2. PENGELUARAN PER KATEGORI
+  const categories = currentPeriod
+    ? Object.entries(currentPeriod.categories)
+        .filter(([, amount]) => amount > 0)
+        .sort((a, b) => b[1] - a[1])
+    : [];
+
+  if (expenseChartInstance) expenseChartInstance.destroy();
+
+  expenseChartInstance = new Chart(expenseCanvas, {
+    type: "doughnut",
+    data: {
+      labels: categories.map(x => x[0]),
+      datasets: [{
+        data: categories.map(x => x[1]),
+        backgroundColor: [
+          "#397b67",
+          "#e6a36f",
+          "#7399bc",
+          "#b4a0cf",
+          "#d47c7c",
+          "#91b8a5",
+          "#d5c27c"
+        ],
+        borderWidth: 2,
+        borderColor: "#ffffff"
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: {
+          callbacks: {
+            label: context =>
+              context.label + ": " + rupiah(context.raw)
+          }
+        }
+      }
+    }
+  });
+
+  const expensePeriodLabel =
+    document.getElementById("expenseChartPeriod");
+
+  if (expensePeriodLabel) {
+    expensePeriodLabel.textContent = currentPeriod
+      ? "Periode " + formatPeriod(currentStart)
+      : "Belum ada pengeluaran pada periode berjalan.";
+  }
+
+  // 3. NET PROFIT MARGIN
+  const npmValues = latest.map(p => {
+    if (p.revenue <= 0) return 0;
+
+    return (
+      (p.revenue - p.expense) / p.revenue
+    ) * 100;
+  });
+
+  if (npmChartInstance) npmChartInstance.destroy();
+
+  npmChartInstance = new Chart(npmCanvas, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [{
+        label: "NPM",
+        data: npmValues,
+        borderColor: "#397b67",
+        backgroundColor: "rgba(57,123,103,0.12)",
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: {
+          callbacks: {
+            label: context =>
+              "NPM: " + context.raw.toFixed(2) + "%"
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: {
+            callback: value => value + "%"
+          }
+        }
+      }
+    }
+  });
+}
 
 </script>
 </body>
