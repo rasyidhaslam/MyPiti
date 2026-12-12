@@ -1,47 +1,44 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SiklusKu</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202938}
-header{background:#173b35;color:white;padding:20px}
-header h1{margin:0 0 5px}
-header p{margin:0;font-size:13px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white}
-nav button{flex-shrink:0;border:0;border-radius:8px;padding:11px 14px;background:#eef2f0;color:#173b35}
-nav button.active{background:#173b35;color:white}
-main{max-width:1000px;margin:auto;padding:16px}
-.hidden{display:none}
-.panel,.card{background:white;border:1px solid #e3e8ee;border-radius:12px;padding:16px;margin-bottom:14px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card p{margin:0 0 8px;color:#687386;font-size:13px}
-.card strong{font-size:20px}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ccd4de;border-radius:8px;background:white;font-size:14px}
-textarea{resize:vertical}
-.primary,.danger,.secondary{border:0;border-radius:8px;padding:11px 13px;cursor:pointer}
-.primary{background:#173b35;color:white;width:100%;margin-top:15px}
-.secondary{background:#e8eeeb;color:#173b35;margin-top:10px}
-.danger{background:#fee2e2;color:#991b1b}
-.muted{color:#687386;font-size:13px;line-height:1.5}
-.message{padding:12px;border-radius:8px;margin-bottom:12px;font-size:13px}
-.success{background:#dcfce7;color:#166534}
-.error{background:#fee2e2;color:#991b1b}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}
-th{color:#687386}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.line{border:1px solid #e3e8ee;border-radius:10px;padding:12px;margin:12px 0}
-.line-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.totals{background:#eef2f0;padding:13px;border-radius:8px;line-height:1.8}
-footer{text-align:center;color:#687386;padding:20px;font-size:12px}
-@media(min-width:650px){.cards{grid-template-columns:repeat(3,1fr)}.line-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}}
-
-.auth-wrap{max-width:560px;margin:20px auto;padding:16px}
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>SiklusKu</title>  
+<style>  
+*{box-sizing:border-box}  
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202938}  
+header{background:#173b35;color:white;padding:20px}  
+header h1{margin:0 0 5px}  
+header p{margin:0;font-size:13px}  
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white}  
+nav button{flex-shrink:0;border:0;border-radius:8px;padding:11px 14px;background:#eef2f0;color:#173b35}  
+nav button.active{background:#173b35;color:white}  
+main{max-width:1000px;margin:auto;padding:16px}  
+.hidden{display:none}  
+.panel,.card{background:white;border:1px solid #e3e8ee;border-radius:12px;padding:16px;margin-bottom:14px}  
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}  
+.card p{margin:0 0 8px;color:#687386;font-size:13px}  
+.card strong{font-size:20px}  
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}  
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd4de;border-radius:8px;background:white;font-size:14px}  
+textarea{resize:vertical}  
+.primary,.danger,.secondary{border:0;border-radius:8px;padding:11px 13px;cursor:pointer}  
+.primary{background:#173b35;color:white;width:100%;margin-top:15px}  
+.secondary{background:#e8eeeb;color:#173b35;margin-top:10px}  
+.danger{background:#fee2e2;color:#991b1b}  
+.muted{color:#687386;font-size:13px;line-height:1.5}  
+.message{padding:12px;border-radius:8px;margin-bottom:12px;font-size:13px}  
+.success{background:#dcfce7;color:#166534}  
+.error{background:#fee2e2;color:#991b1b}  
+.table-wrap{overflow-x:auto}  
+table{width:100%;border-collapse:collapse;font-size:13px}  
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}  
+th{color:#687386}  
+.num{text-align:right;font-variant-numeric:tabular-nums}  
+.line{border:1px solid #e3e8ee;border-radius:10px;padding:12px;margin:12px 0}  
+.line-title{display:flex;align-items:center;justify-content:space-between;gap:8px}  
+.totals{background:#eef2f0;padding:13px;border-radius:8px;line-height:1.8}  
+footer{text-align:center;color:#687386;padding:20px;font-size:12px}  
+@media(min-width:650px){.cards{grid-template-columns:repeat(3,1fr)}.line-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}}  .auth-wrap{max-width:560px;margin:20px auto;padding:16px}
 .auth-card{background:white;border:1px solid #e3e8ee;border-radius:12px;padding:20px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth-actions button{margin-top:12px}
@@ -86,7 +83,6 @@ body.authenticated #cloudAccountBar{display:block !important}
 @media(min-width:700px){#dashboard .dash-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#dashboard .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){#dashboard .dash-journal-grid{grid-template-columns:1fr}#dashboard .dash-journal .dash-full{grid-column:auto}#dashboard .module-card{padding:12px;gap:9px}#dashboard .module-icon{width:36px;height:36px;flex-basis:36px}}
 
-
 /* Penyegaran dashboard mobile dan navigasi hamburger; tidak mengubah mesin akuntansi. */
 .app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
 .brand-lockup h1{margin:0 0 4px;font-size:24px;letter-spacing:-.5px}.brand-lockup p{margin:0;font-size:12px;color:#d5e5df}
@@ -109,2253 +105,1883 @@ body.authenticated #cloudAccountBar{display:block !important}
 #dashboard .dash-journal{box-shadow:0 4px 16px rgba(26,55,44,.04)}
 #dashboard .dash-journal-grid{gap:0 12px}
 @media(max-width:649px){
-  .app-header{padding:14px 16px}.mobile-menu-toggle{display:block}
-  body.authenticated nav#mainNavigation{display:none;flex-direction:column;gap:6px;padding:10px 14px;border-bottom:1px solid #e5ebe7;box-shadow:0 8px 18px rgba(20,50,40,.08)}
-  body.authenticated nav#mainNavigation.menu-open{display:flex}
-  nav#mainNavigation button{width:100%;text-align:left;padding:13px 14px;border-radius:10px}
-  main{padding:13px}
-  #dashboard .dash-hero{display:block;margin:3px 0 14px}
-  #dashboard .dash-period{display:inline-block;margin-top:10px}
-  #dashboard .profit-card{padding:19px;border-radius:16px}
-  #dashboard .dash-stats{gap:9px;margin-bottom:16px}
-  #dashboard .dash-stat{padding:13px;border-radius:12px}
-  #dashboard .dash-stat strong{font-size:18px}
-  #dashboard .dash-section-title{margin:19px 0 10px}
-  #dashboard .dash-journal{padding:15px}
-  #dashboard .dash-journal-grid{grid-template-columns:1fr}
-  #dashboard .dash-journal .dash-full{grid-column:auto}
-  #dashboard .module-grid{grid-template-columns:1fr 1fr;gap:9px}
-  #dashboard .module-card{min-height:76px;padding:11px;gap:9px}
-  #dashboard .module-card strong{font-size:12px}
-  #dashboard .module-card small{font-size:10px}
+.app-header{padding:14px 16px}.mobile-menu-toggle{display:block}
+body.authenticated nav#mainNavigation{display:none;flex-direction:column;gap:6px;padding:10px 14px;border-bottom:1px solid #e5ebe7;box-shadow:0 8px 18px rgba(20,50,40,.08)}
+body.authenticated nav#mainNavigation.menu-open{display:flex}
+nav#mainNavigation button{width:100%;text-align:left;padding:13px 14px;border-radius:10px}
+main{padding:13px}
+#dashboard .dash-hero{display:block;margin:3px 0 14px}
+#dashboard .dash-period{display:inline-block;margin-top:10px}
+#dashboard .profit-card{padding:19px;border-radius:16px}
+#dashboard .dash-stats{gap:9px;margin-bottom:16px}
+#dashboard .dash-stat{padding:13px;border-radius:12px}
+#dashboard .dash-stat strong{font-size:18px}
+#dashboard .dash-section-title{margin:19px 0 10px}
+#dashboard .dash-journal{padding:15px}
+#dashboard .dash-journal-grid{grid-template-columns:1fr}
+#dashboard .dash-journal .dash-full{grid-column:auto}
+#dashboard .module-grid{grid-template-columns:1fr 1fr;gap:9px}
+#dashboard .module-card{min-height:76px;padding:11px;gap:9px}
+#dashboard .module-card strong{font-size:12px}
+#dashboard .module-card small{font-size:10px}
 }
 @media(min-width:650px){.mobile-menu-toggle{display:none}}
 
-</style>
-</head>
-<body>
-<header class="app-header">
-  <div class="brand-lockup"><h1>SiklusKu</h1><p>Personal Accounting System</p></div>
-  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
-</header>
+</style>  
+</head>  
+<body>  
+<header class="app-header">  
+  <div class="brand-lockup"><h1>SiklusKu</h1><p>Personal Accounting System</p></div>  
+  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>  
+</header>  <section id="authWrap" class="auth-wrap">  
+  <div class="auth-card">  
+    <h2>Masuk ke SiklusKu Cloud</h2>  
+    <p class="muted">Gunakan akun email dan kata sandi yang sama di laptop dan HP agar data tersinkron.</p>  
+    <div id="authMessage" aria-live="polite"></div>  
+    <form id="authForm">  
+      <label for="authEmail">Email</label>  
+      <input id="authEmail" type="email" autocomplete="email" required placeholder="nama@email.com">  
+      <label for="authPassword">Kata sandi</label>  
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter">  
+      <div class="auth-actions">  
+        <button class="primary" type="submit" id="signInBtn">Masuk</button>  
+        <button class="secondary" type="button" id="signUpBtn">Buat Akun Baru</button>  
+      </div>  
+    </form>  
+    <p class="muted">Jika pendaftaran meminta verifikasi email, buka email verifikasi terlebih dahulu. Jangan bagikan kata sandi atau token sesi kepada siapa pun.</p>  
+  </div>  
+</section>  
+<div id="cloudStatus" class="cloud-status" style="display:none">Cloud belum terhubung.</div>  
+<div id="cloudAccountBar" style="display:none;text-align:right;padding:0 16px 8px"><button type="button" class="secondary" onclick="signOutCloud()">Keluar dari akun</button></div>  <nav id="mainNavigation">  
+<button class="active" data-page="dashboard">Dashboard</button>  
+<button data-page="accounts">Daftar Akun</button>  
+<button data-page="journal">Jurnal Umum</button>  
+<button data-page="ledger">Buku Besar</button>  
+<button data-page="reports">Laporan</button>  
+<button data-page="trialbalance">Neraca Saldo</button>  
+<button data-page="income">Laba Rugi</button>  
+<button data-page="balanceSheet">Neraca</button>  
+<button data-page="backup">Backup Data</button>  
+</nav>  <main>  <section id="accounts" class="hidden">  
+<h2>Daftar Akun</h2>  
+<div id="accountMessage"></div>  
+<div class="panel">  
+<h3>Tambah Akun</h3>  
+<form id="accountForm">  
+<label for="code">Kode Akun</label>  
+<input id="code" required maxlength="20" placeholder="Contoh: 104">  
+<label for="name">Nama Akun</label>  
+<input id="name" required maxlength="80" placeholder="Contoh: Tabungan">  
+<label for="group">Kelompok Akun</label>  
+<select id="group">  
+<option>Aset</option><option>Liabilitas</option><option>Ekuitas</option><option>Pendapatan</option><option>Beban</option>  
+</select>  
+<label for="normal">Saldo Normal</label>  
+<select id="normal"><option>Debit</option><option>Kredit</option></select>  
+<button class="primary" type="submit">Simpan Akun</button>  
+</form>  
+</div>  
+<div class="panel">  
+<h3>Akun Tersimpan</h3>  
+<div class="table-wrap"><table>  
+<thead><tr><th>Kode</th><th>Nama Akun</th><th>Kelompok</th><th>Normal</th><th>Aksi</th></tr></thead>  
+<tbody id="accountRows"></tbody>  
+</table></div>  
+</div>  
+</section>  <section id="journal" class="hidden">  
+<h2>Jurnal Umum</h2>  
+<p class="muted">Isi transaksi dan pastikan total debit sama dengan total kredit.</p>  
+<div id="journalMessage"></div>  <div class="panel" id="cyclePanel">  
+<h3>Siklus Otomatis</h3>  
+<p class="muted">Buat template transaksi berulang, lalu pilih template dan masukkan nominal untuk mengisi jurnal otomatis.</p>  
+<form id="cycleForm">  
+<label for="cycleName">Nama siklus</label><input id="cycleName" required maxlength="80" placeholder="Contoh: Makan harian">  
+<label for="cycleDesc">Keterangan default</label><input id="cycleDesc" maxlength="200" placeholder="Contoh: Pembelian makan">  
+<div class="line-grid">  
+<div><label for="cycleDebit">Akun debit</label><select id="cycleDebit" required></select></div>  
+<div><label for="cycleCredit">Akun kredit</label><select id="cycleCredit" required></select></div>  
+</div>  
+<button class="secondary" type="submit">Simpan Siklus</button>  
+</form>  
+<div class="line-grid" style="margin-top:12px">  
+<div><label for="cyclePick">Pilih siklus</label><select id="cyclePick"><option value="">-- Pilih siklus --</option></select></div>  
+<div><label for="cycleAmount">Nominal (Rp)</label><input id="cycleAmount" type="number" min="1" step="1" placeholder="Contoh: 15000"></div>  
+</div>  
+<button type="button" class="primary" id="applyCycle">Gunakan Siklus</button>  
+<div id="cycleMessage" aria-live="polite"></div>  
+<div id="cycleList"></div>  
+</div>  
+<div class="panel">  
+<h3>Catat Transaksi</h3>  
+<form id="journalForm">  
+<label for="jDate">Tanggal Transaksi</label>  
+<input id="jDate" type="date" required>  
+<label for="jRef">Nomor Referensi</label>  
+<input id="jRef" maxlength="40" placeholder="Contoh: TRX-001">  
+<label for="jDesc">Keterangan Transaksi</label>  
+<textarea id="jDesc" rows="2" maxlength="250" required placeholder="Contoh: Menerima pendapatan pekerjaan secara tunai"></textarea>  <h3>Rincian Jurnal</h3>  
+<div id="journalLines"></div>  
+<button type="button" class="secondary" id="addLine">+ Tambah Baris Akun</button>  <div class="totals" style="margin-top:15px">  
+<div>Total Debit: <strong id="totalDebit">Rp0</strong></div>  
+<div>Total Kredit: <strong id="totalCredit">Rp0</strong></div>  
+<div id="balanceStatus">Belum seimbang</div>  
+</div>  
+<button class="primary" type="submit">Simpan Jurnal</button>  
+</form>  
+</div>  <div class="panel">  
+<h3>Jurnal Penutup Otomatis</h3>  
+<p class="muted">Tutup akun pendapatan dan beban untuk satu bulan yang dipilih. Jurnal dari bulan lain tidak ikut dihitung. Pastikan transaksi bulan tersebut sudah lengkap dan akun Ikhtisar Laba Rugi tersedia.</p>  
+<label for="closingDate">Tanggal pencatatan jurnal penutup</label><input type="date" id="closingDate" required>  
+<p class="muted">Pilih tanggal pencatatan sesuai kebutuhan. Sistem menghitung pendapatan dan beban dari seluruh transaksi pada bulan yang sama dengan tanggal pilihan.</p>  
+<button type="button" class="primary" id="makeClosing">Buat Jurnal Penutup</button>  
+<div id="closingMessage" aria-live="polite"></div>  
+</div>  
+<div class="panel">  
+<h3>Riwayat Jurnal</h3>  
+<div class="table-wrap"><table>  
+<thead><tr><th>Tanggal / Referensi</th><th>Keterangan</th><th>Rincian Akun</th><th>Total</th><th>Aksi</th></tr></thead>  
+<tbody id="journalRows"></tbody>  
+</table></div>  
+<p class="muted">Riwayat ditampilkan dari jurnal yang tersimpan di perangkat ini.</p>  
+</div>  
+</section>  <section id="ledger" class="hidden">  
+  <h2>Buku Besar</h2>  
+  <p class="muted">  
+    Pilih akun untuk melihat mutasi dan saldo berjalan  
+    berdasarkan jurnal yang tersimpan.  
+  </p>    <div class="panel">  
+    <label for="ledgerAccount">Pilih Akun</label>  
+    <select id="ledgerAccount"></select>  <div class="table-wrap" style="margin-top:16px">  
+  <table>  
+    <thead>  
+      <tr>  
+        <th>Tanggal</th>  
+        <th>Referensi</th>  
+        <th>Keterangan</th>  
+        <th>Debit</th>  
+        <th>Kredit</th>  
+        <th>Saldo</th>  
+      </tr>  
+    </thead>  
+    <tbody id="ledgerRows"></tbody>  
+  </table>  
+</div>  
 
-<section id="authWrap" class="auth-wrap">
-  <div class="auth-card">
-    <h2>Masuk ke SiklusKu Cloud</h2>
-    <p class="muted">Gunakan akun email dan kata sandi yang sama di laptop dan HP agar data tersinkron.</p>
-    <div id="authMessage" aria-live="polite"></div>
-    <form id="authForm">
-      <label for="authEmail">Email</label>
-      <input id="authEmail" type="email" autocomplete="email" required placeholder="nama@email.com">
-      <label for="authPassword">Kata sandi</label>
-      <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter">
-      <div class="auth-actions">
-        <button class="primary" type="submit" id="signInBtn">Masuk</button>
-        <button class="secondary" type="button" id="signUpBtn">Buat Akun Baru</button>
-      </div>
-    </form>
-    <p class="muted">Jika pendaftaran meminta verifikasi email, buka email verifikasi terlebih dahulu. Jangan bagikan kata sandi atau token sesi kepada siapa pun.</p>
-  </div>
-</section>
-<div id="cloudStatus" class="cloud-status" style="display:none">Cloud belum terhubung.</div>
-<div id="cloudAccountBar" style="display:none;text-align:right;padding:0 16px 8px"><button type="button" class="secondary" onclick="signOutCloud()">Keluar dari akun</button></div>
+<p id="ledgerEmpty" class="muted">  
+  Belum ada transaksi untuk akun ini.  
+</p>
 
-<nav id="mainNavigation">
-<button class="active" data-page="dashboard">Dashboard</button>
-<button data-page="accounts">Daftar Akun</button>
-<button data-page="journal">Jurnal Umum</button>
-<button data-page="ledger">Buku Besar</button>
-<button data-page="reports">Laporan</button>
-<button data-page="trialbalance">Neraca Saldo</button>
-<button data-page="income">Laba Rugi</button>
-<button data-page="balanceSheet">Neraca</button>
-<button data-page="backup">Backup Data</button>
-</nav>
-
-<main>
-
-
-<section id="accounts" class="hidden">
-<h2>Daftar Akun</h2>
-<div id="accountMessage"></div>
-<div class="panel">
-<h3>Tambah Akun</h3>
-<form id="accountForm">
-<label for="code">Kode Akun</label>
-<input id="code" required maxlength="20" placeholder="Contoh: 104">
-<label for="name">Nama Akun</label>
-<input id="name" required maxlength="80" placeholder="Contoh: Tabungan">
-<label for="group">Kelompok Akun</label>
-<select id="group">
-<option>Aset</option><option>Liabilitas</option><option>Ekuitas</option><option>Pendapatan</option><option>Beban</option>
-</select>
-<label for="normal">Saldo Normal</label>
-<select id="normal"><option>Debit</option><option>Kredit</option></select>
-<button class="primary" type="submit">Simpan Akun</button>
-</form>
-</div>
-<div class="panel">
-<h3>Akun Tersimpan</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Kode</th><th>Nama Akun</th><th>Kelompok</th><th>Normal</th><th>Aksi</th></tr></thead>
-<tbody id="accountRows"></tbody>
-</table></div>
-</div>
-</section>
-
-<section id="journal" class="hidden">
-<h2>Jurnal Umum</h2>
-<p class="muted">Isi transaksi dan pastikan total debit sama dengan total kredit.</p>
-<div id="journalMessage"></div>
-
-<div class="panel" id="cyclePanel">
-<h3>Siklus Otomatis</h3>
-<p class="muted">Buat template transaksi berulang, lalu pilih template dan masukkan nominal untuk mengisi jurnal otomatis.</p>
-<form id="cycleForm">
-<label for="cycleName">Nama siklus</label><input id="cycleName" required maxlength="80" placeholder="Contoh: Makan harian">
-<label for="cycleDesc">Keterangan default</label><input id="cycleDesc" maxlength="200" placeholder="Contoh: Pembelian makan">
-<div class="line-grid">
-<div><label for="cycleDebit">Akun debit</label><select id="cycleDebit" required></select></div>
-<div><label for="cycleCredit">Akun kredit</label><select id="cycleCredit" required></select></div>
-</div>
-<button class="secondary" type="submit">Simpan Siklus</button>
-</form>
-<div class="line-grid" style="margin-top:12px">
-<div><label for="cyclePick">Pilih siklus</label><select id="cyclePick"><option value="">-- Pilih siklus --</option></select></div>
-<div><label for="cycleAmount">Nominal (Rp)</label><input id="cycleAmount" type="number" min="1" step="1" placeholder="Contoh: 15000"></div>
-</div>
-<button type="button" class="primary" id="applyCycle">Gunakan Siklus</button>
-<div id="cycleMessage" aria-live="polite"></div>
-<div id="cycleList"></div>
-</div>
-<div class="panel">
-<h3>Catat Transaksi</h3>
-<form id="journalForm">
-<label for="jDate">Tanggal Transaksi</label>
-<input id="jDate" type="date" required>
-<label for="jRef">Nomor Referensi</label>
-<input id="jRef" maxlength="40" placeholder="Contoh: TRX-001">
-<label for="jDesc">Keterangan Transaksi</label>
-<textarea id="jDesc" rows="2" maxlength="250" required placeholder="Contoh: Menerima pendapatan pekerjaan secara tunai"></textarea>
-
-<h3>Rincian Jurnal</h3>
-<div id="journalLines"></div>
-<button type="button" class="secondary" id="addLine">+ Tambah Baris Akun</button>
-
-<div class="totals" style="margin-top:15px">
-<div>Total Debit: <strong id="totalDebit">Rp0</strong></div>
-<div>Total Kredit: <strong id="totalCredit">Rp0</strong></div>
-<div id="balanceStatus">Belum seimbang</div>
-</div>
-<button class="primary" type="submit">Simpan Jurnal</button>
-</form>
-</div>
-
-<div class="panel">
-<h3>Jurnal Penutup Otomatis</h3>
-<p class="muted">Tutup akun pendapatan dan beban untuk satu bulan yang dipilih. Jurnal dari bulan lain tidak ikut dihitung. Pastikan transaksi bulan tersebut sudah lengkap dan akun Ikhtisar Laba Rugi tersedia.</p>
-<label for="closingDate">Tanggal pencatatan jurnal penutup</label><input type="date" id="closingDate" required>
-<p class="muted">Pilih tanggal pencatatan sesuai kebutuhan. Sistem menghitung pendapatan dan beban dari seluruh transaksi pada bulan yang sama dengan tanggal pilihan.</p>
-<button type="button" class="primary" id="makeClosing">Buat Jurnal Penutup</button>
-<div id="closingMessage" aria-live="polite"></div>
-</div>
-<div class="panel">
-<h3>Riwayat Jurnal</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Tanggal / Referensi</th><th>Keterangan</th><th>Rincian Akun</th><th>Total</th><th>Aksi</th></tr></thead>
-<tbody id="journalRows"></tbody>
-</table></div>
-<p class="muted">Riwayat ditampilkan dari jurnal yang tersimpan di perangkat ini.</p>
-</div>
-</section>
-
-
-<section id="ledger" class="hidden">
-  <h2>Buku Besar</h2>
-  <p class="muted">
-    Pilih akun untuk melihat mutasi dan saldo berjalan
-    berdasarkan jurnal yang tersimpan.
-  </p>
-
-  <div class="panel">
-    <label for="ledgerAccount">Pilih Akun</label>
-    <select id="ledgerAccount"></select>
-
-    <div class="table-wrap" style="margin-top:16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Tanggal</th>
-            <th>Referensi</th>
-            <th>Keterangan</th>
-            <th>Debit</th>
-            <th>Kredit</th>
-            <th>Saldo</th>
-          </tr>
-        </thead>
-        <tbody id="ledgerRows"></tbody>
-      </table>
-    </div>
-
-    <p id="ledgerEmpty" class="muted">
-      Belum ada transaksi untuk akun ini.
-    </p>
-  </div>
-</section>
-
-
-<section id="trialbalance" class="page hidden">
-  <h2>Neraca Saldo</h2>
-  <p>Saldo akun berdasarkan seluruh jurnal yang tersimpan.</p>
-
-  <div class="table-container">
-    <table>
-      <thead>
-        <tr>
-          <th>Kode</th>
-          <th>Nama Akun</th>
-          <th>Debit</th>
-          <th>Kredit</th>
-        </tr>
-      </thead>
-      <tbody id="trialBalanceRows"></tbody>
-      <tfoot>
-        <tr>
-          <th colspan="2">TOTAL</th>
-          <th id="trialBalanceDebit">Rp0</th>
-          <th id="trialBalanceCredit">Rp0</th>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <p id="trialBalanceStatus"></p>
-</section>
-
+  </div>  
+</section>  <section id="trialbalance" class="page hidden">  
+  <h2>Neraca Saldo</h2>  
+  <p>Saldo akun berdasarkan seluruh jurnal yang tersimpan.</p>    <div class="table-container">  
+    <table>  
+      <thead>  
+        <tr>  
+          <th>Kode</th>  
+          <th>Nama Akun</th>  
+          <th>Debit</th>  
+          <th>Kredit</th>  
+        </tr>  
+      </thead>  
+      <tbody id="trialBalanceRows"></tbody>  
+      <tfoot>  
+        <tr>  
+          <th colspan="2">TOTAL</th>  
+          <th id="trialBalanceDebit">Rp0</th>  
+          <th id="trialBalanceCredit">Rp0</th>  
+        </tr>  
+      </tfoot>  
+    </table>  
+  </div>    <p id="trialBalanceStatus"></p>  
+</section>  <section id="income" class="hidden page">  
+  <h2>Laporan Laba Rugi</h2>  
+  <p>Perhitungan pendapatan, beban, dan laba bersih.</p>    <h3>Pendapatan</h3>  
+  <table>  
+    <thead>  
+      <tr>  
+        <th>Nama Akun</th>  
+        <th>Jumlah</th>  
+      </tr>  
+    </thead>  
+    <tbody id="incomeRevenueRows"></tbody>  
+    <tfoot>  
+      <tr>  
+        <th>Total Pendapatan</th>  
+        <th id="incomeRevenueTotal">Rp0</th>  
+      </tr>  
+    </tfoot>  
+  </table>    <h3>Beban</h3>  
+  <table>  
+    <thead>  
+      <tr>  
+        <th>Nama Akun</th>  
+        <th>Jumlah</th>  
+      </tr>  
+    </thead>  
+    <tbody id="incomeExpenseRows"></tbody>  
+    <tfoot>  
+      <tr>  
+        <th>Total Beban</th>  
+        <th id="incomeExpenseTotal">Rp0</th>  
+      </tr>  
+    </tfoot>  
+  </table>    <h3>Ringkasan</h3>  
+  <table>  
+    <tbody>  
+      <tr>  
+        <td>Total Pendapatan</td>  
+        <td id="incomeSummaryRevenue">Rp0</td>  
+      </tr>  
+      <tr>  
+        <td>Total Beban</td>  
+        <td id="incomeSummaryExpense">Rp0</td>  
+      </tr>  
+      <tr>  
+        <th id="incomeResultLabel">Laba Bersih</th>  
+        <th id="incomeNetResult">Rp0</th>  
+      </tr>  
+    </tbody>  
+  </table>  
+</section>  <section id="balanceSheet" class="hidden page">  
+  <h2>Neraca</h2>  
+  <p>Laporan Posisi Keuangan</p>    <h3>Aset</h3>  
+  <table>  
+    <thead>  
+      <tr><th>Nama Akun</th><th>Saldo</th></tr>  
+    </thead>  
+    <tbody id="bsAssetRows"></tbody>  
+    <tfoot>  
+      <tr><th>Total Aset</th><th id="bsAssetTotal">Rp0</th></tr>  
+    </tfoot>  
+  </table>    <h3>Liabilitas</h3>  
+  <table>  
+    <thead>  
+      <tr><th>Nama Akun</th><th>Saldo</th></tr>  
+    </thead>  
+    <tbody id="bsLiabilityRows"></tbody>  
+    <tfoot>  
+      <tr><th>Total Liabilitas</th><th id="bsLiabilityTotal">Rp0</th></tr>  
+    </tfoot>  
+  </table>    <h3>Ekuitas</h3>  
+  <table>  
+    <thead>  
+      <tr><th>Nama Akun</th><th>Saldo</th></tr>  
+    </thead>  
+    <tbody id="bsEquityRows"></tbody>  
+    <tfoot>  
+      <tr><th>Total Ekuitas</th><th id="bsEquityTotal">Rp0</th></tr>  
+    </tfoot>  
+  </table>    <h3>Ringkasan</h3>  
+  <table>  
+    <tbody>  
+      <tr><td>Total Aset</td><td id="bsSummaryAsset">Rp0</td></tr>  
+      <tr><td>Total Liabilitas</td><td id="bsSummaryLiability">Rp0</td></tr>  
+      <tr><td>Total Ekuitas</td><td id="bsSummaryEquity">Rp0</td></tr>  
+      <tr>  
+        <th>Liabilitas + Ekuitas</th>  
+        <th id="bsLiabilityEquity">Rp0</th>  
+      </tr>  
+      <tr>  
+        <th>Status Neraca</th>  
+        <th id="bsStatus">Belum dihitung</th>  
+      </tr>  
+    </tbody>  
+  </table>  
+</section>  <section id="reports" class="hidden">  
+<h2>Ekspor Laporan ke Excel</h2>  
+<div class="panel">  
+<h3>Unduh laporan keuangan berdasarkan tanggal</h3>  
+<p class="muted">Pilih rentang tanggal untuk mengekspor laporan ke Excel. Laba Rugi dan Jurnal Umum dihitung dalam rentang tanggal pilihan. Neraca Saldo dan Posisi Keuangan menampilkan saldo sampai dengan tanggal akhir.</p>  
+<label for="reportStartDate">Tanggal mulai</label>  
+<input type="date" id="reportStartDate" required>  
+<label for="reportEndDate">Tanggal akhir</label>  
+<input type="date" id="reportEndDate" required>  
+<button type="button" class="primary" id="exportReportsExcel">Ekspor Laporan ke Excel (.xlsx)</button>  
+<div id="exportReportMessage" aria-live="polite"></div>  
+</div>  
+</section>  
+<section id="backup" class="hidden">  
+  <h2>Backup & Pemulihan Data</h2>  
+  <p class="muted">Simpan salinan COA dan jurnal dari perangkat ini. Data laptop dan HP terpisah, jadi lakukan ekspor di masing-masing perangkat.</p>  
+  <div class="panel">  
+    <h3>1. Ekspor Backup</h3>  
+    <p class="muted">File JSON berisi daftar akun dan seluruh jurnal yang tersimpan di perangkat ini. Simpan file di tempat aman dan jangan diedit manual.</p>  
+    <div id="backupSummary" class="totals">Memuat ringkasan data...</div>  
+    <button type="button" class="primary" id="exportBackup">Unduh Backup JSON</button>  
+  </div>  
+  <div class="panel">  
+    <h3>2. Pulihkan dari File Backup</h3>  
+    <p class="muted">Fitur ini mengganti COA dan jurnal di perangkat ini dengan isi file backup yang dipilih. Gunakan hanya setelah kamu punya backup terbaru perangkat ini sendiri. Untuk menggabungkan laptop dan HP, ekspor keduanya dahulu lalu gabungkan file-nya sebelum memulihkan.</p>  
+    <label for="backupFile">Pilih file backup JSON</label>  
+    <input id="backupFile" type="file" accept=".json,application/json">  
+    <div id="restorePreview" class="muted" style="margin-top:12px">Belum ada file dipilih.</div>  
+    <button type="button" class="danger" id="restoreBackup" disabled style="margin-top:12px">Pulihkan dan Ganti Data Perangkat Ini</button>  
+    <p class="muted">Pemulihan tidak dapat dibatalkan dari aplikasi. Pastikan file yang dipilih benar dan backup data saat ini sudah disimpan.</p>  
+  </div>  
+  <div id="backupMessage"></div>  
+</section>  
+<section id="dashboard" class="page">  
+<div class="dash-hero">  
+  <div><p class="dash-eyebrow">PERSONAL ACCOUNTING SYSTEM</p><h2>Keuanganmu, lebih terarah.</h2><p class="muted">Catat transaksi, pantau hasilnya, dan pahami kondisi keuanganmu dari satu tempat.</p></div>  
+  <div class="dash-period" id="dashboardPeriod">RINGKASAN KEUANGAN</div>  
+</div>  
+<div class="profit-card"><p id="dashboardProfitLabel">Balance Laba Bersih</p><strong id="dashboardNetProfit">Rp0</strong><small id="dashboardProfitNote">Berdasarkan seluruh jurnal yang tercatat</small></div>  
+<div class="dash-stats">  
+  <div class="dash-stat"><span>Jumlah Akun</span><strong id="accountCount">0</strong></div>  
+  <div class="dash-stat"><span>Transaksi Jurnal</span><strong id="journalCount">0</strong></div>  
+  <div class="dash-stat"><span>Total Debit Jurnal</span><strong id="debitSummary">Rp0</strong></div>  
+</div>  
+<div class="dash-monthly panel">  
+  <div class="dash-monthly-head"><div><h3>Ringkasan jurnal bulanan</h3><p class="muted">Total nilai debit jurnal yang tercatat per bulan.</p></div><span class="dash-monthly-icon">▥</span></div>  
+  <div id="dashMonthlySummary" class="dash-monthly-content"><p class="muted">Ringkasan akan tampil setelah data jurnal dimuat.</p></div>  
+</div>  
+<div class="dash-section-title"><h3>Catat transaksi</h3><span class="muted">Jurnal double-entry</span></div>  
+<div class="dash-journal">  
+  <p class="muted" style="margin-top:0">Isi transaksi di sini. Transaksi akan diteruskan ke form Jurnal Umum agar debit-kredit diperiksa sebelum disimpan.</p>  
+  <form id="dashQuickJournalForm">  
+    <div class="dash-journal-grid">  
+      <div><label for="dashDate">Tanggal transaksi</label><input type="date" id="dashDate" required></div>  
+      <div><label for="dashType">Jenis transaksi</label><select id="dashType"><option value="Jurnal umum">Jurnal umum</option></select></div>  
+      <div class="dash-full"><label for="dashDesc">Keterangan</label><input type="text" id="dashDesc" maxlength="250" required placeholder="Contoh: Pembelian kebutuhan harian"></div>  
+      <div><label for="dashDebitAccount">Akun debit</label><select id="dashDebitAccount" required></select></div>  
+      <div><label for="dashCreditAccount">Akun kredit</label><select id="dashCreditAccount" required></select></div>  
+      <div class="dash-full"><label for="dashAmount">Nominal (Rp)</label><input type="number" id="dashAmount" min="1" step="1" required placeholder="Contoh: 50000"></div>  
+      <div class="dash-full"><button type="submit" class="primary">Lanjutkan ke Jurnal Umum →</button></div>  
+    </div>  
+  </form>  
+</div>  
+<div class="dash-section-title"><h3>Jurnal Umum</h3><button type="button" class="secondary" id="dashOpenJournal">Buka halaman lengkap</button></div>  
+<div class="panel"><p class="muted">Riwayat jurnal terbaru yang sudah tersimpan.</p><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Total</th></tr></thead><tbody id="dashRecentJournals"><tr><td colspan="3">Memuat jurnal…</td></tr></tbody></table></div></div>  
+<div class="dash-section-title"><h3>Modul akuntansi</h3><span class="muted">Pilih untuk membuka</span></div>  
+<div class="module-grid">  
+  <button class="module-card" type="button" data-dash-page="accounts"><span class="module-icon">▤</span><span><strong>Daftar Akun / COA</strong><small>Kelola akun keuangan</small></span></button>  
+  <button class="module-card" type="button" data-dash-page="ledger"><span class="module-icon">↔</span><span><strong>Buku Besar</strong><small>Mutasi dan saldo akun</small></span></button>  
+  <button class="module-card" type="button" data-dash-page="trialbalance"><span class="module-icon">▦</span><span><strong>Neraca Saldo</strong><small>Periksa keseimbangan saldo</small></span></button>  
+  <button class="module-card" type="button" data-dash-page="income"><span class="module-icon">↗</span><span><strong>Laba Rugi</strong><small>Pendapatan, beban, dan hasil</small></span></button>  
+  <button class="module-card" type="button" data-dash-page="balanceSheet"><span class="module-icon">▥</span><span><strong>Neraca</strong><small>Posisi keuangan</small></span></button>  
+  <button class="module-card" type="button" data-dash-page="reports"><span class="module-icon">▧</span><span><strong>Laporan</strong><small>Ekspor laporan ke Excel</small></span></button>  
+</div>  
+<div class="dash-section-title"><h3>Backup data</h3></div>  
+<button type="button" class="backup-shortcut" data-dash-page="backup"><span><strong>Backup & Pemulihan Data</strong><small>Simpan atau pulihkan salinan data keuanganmu.</small></span><span aria-hidden="true">→</span></button>  
+</section>  
+</main>  
+<footer>SiklusKu · Versi belajar 0.3</footer>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>  <script>  
+const SUPABASE_URL = "https://gprvpxsmtjmxfxpdangv.supabase.co";  
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0A97xGjyxBv1Y-VO84sL3g_483XWU4F";  
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {  
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }  
+});  
+let currentUser = null;  
+let cloudSyncTimer = null;  
+let applyingCloudData = false;  
+let cloudChannel = null;  
+let editingJournalId = null;  
+let CYCLE_KEY = "siklusku_cycles_v1";  
+let cycles = [];  
+let activationPromise = null;  
+let activatingUserId = null;  
   
-<section id="income" class="hidden page">
-  <h2>Laporan Laba Rugi</h2>
-  <p>Perhitungan pendapatan, beban, dan laba bersih.</p>
-
-  <h3>Pendapatan</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Nama Akun</th>
-        <th>Jumlah</th>
-      </tr>
-    </thead>
-    <tbody id="incomeRevenueRows"></tbody>
-    <tfoot>
-      <tr>
-        <th>Total Pendapatan</th>
-        <th id="incomeRevenueTotal">Rp0</th>
-      </tr>
-    </tfoot>
-  </table>
-
-  <h3>Beban</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Nama Akun</th>
-        <th>Jumlah</th>
-      </tr>
-    </thead>
-    <tbody id="incomeExpenseRows"></tbody>
-    <tfoot>
-      <tr>
-        <th>Total Beban</th>
-        <th id="incomeExpenseTotal">Rp0</th>
-      </tr>
-    </tfoot>
-  </table>
-
-  <h3>Ringkasan</h3>
-  <table>
-    <tbody>
-      <tr>
-        <td>Total Pendapatan</td>
-        <td id="incomeSummaryRevenue">Rp0</td>
-      </tr>
-      <tr>
-        <td>Total Beban</td>
-        <td id="incomeSummaryExpense">Rp0</td>
-      </tr>
-      <tr>
-        <th id="incomeResultLabel">Laba Bersih</th>
-        <th id="incomeNetResult">Rp0</th>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-
-<section id="balanceSheet" class="hidden page">
-  <h2>Neraca</h2>
-  <p>Laporan Posisi Keuangan</p>
-
-  <h3>Aset</h3>
-  <table>
-    <thead>
-      <tr><th>Nama Akun</th><th>Saldo</th></tr>
-    </thead>
-    <tbody id="bsAssetRows"></tbody>
-    <tfoot>
-      <tr><th>Total Aset</th><th id="bsAssetTotal">Rp0</th></tr>
-    </tfoot>
-  </table>
-
-  <h3>Liabilitas</h3>
-  <table>
-    <thead>
-      <tr><th>Nama Akun</th><th>Saldo</th></tr>
-    </thead>
-    <tbody id="bsLiabilityRows"></tbody>
-    <tfoot>
-      <tr><th>Total Liabilitas</th><th id="bsLiabilityTotal">Rp0</th></tr>
-    </tfoot>
-  </table>
-
-  <h3>Ekuitas</h3>
-  <table>
-    <thead>
-      <tr><th>Nama Akun</th><th>Saldo</th></tr>
-    </thead>
-    <tbody id="bsEquityRows"></tbody>
-    <tfoot>
-      <tr><th>Total Ekuitas</th><th id="bsEquityTotal">Rp0</th></tr>
-    </tfoot>
-  </table>
-
-  <h3>Ringkasan</h3>
-  <table>
-    <tbody>
-      <tr><td>Total Aset</td><td id="bsSummaryAsset">Rp0</td></tr>
-      <tr><td>Total Liabilitas</td><td id="bsSummaryLiability">Rp0</td></tr>
-      <tr><td>Total Ekuitas</td><td id="bsSummaryEquity">Rp0</td></tr>
-      <tr>
-        <th>Liabilitas + Ekuitas</th>
-        <th id="bsLiabilityEquity">Rp0</th>
-      </tr>
-      <tr>
-        <th>Status Neraca</th>
-        <th id="bsStatus">Belum dihitung</th>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
+function setCloudStatus(text, isError=false) {  
+  const el = document.getElementById("cloudStatus");  
+  if (!el) return;  
+  el.textContent = text;  
+  el.style.display = "block";  
+  el.style.background = isError ? "#fee2e2" : "#eef2f0";  
+  el.style.color = isError ? "#991b1b" : "#173b35";  
+}  
+function authMessage(text, error=false) {  
+  const el = document.getElementById("authMessage");  
+  el.className = "message " + (error ? "error" : "success");  
+  el.textContent = text;  
+}  
+async function signIn() {  
+  const email = document.getElementById("authEmail").value.trim();  
+  const password = document.getElementById("authPassword").value;  
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });  
+  if (error) throw error;  
+  // SIGNED_IN listener activates the session once; avoid concurrent duplicate loading.  
+}  
+async function signUp() {  
+  const email = document.getElementById("authEmail").value.trim();  
+  const password = document.getElementById("authPassword").value;  
+  const { data, error } = await supabaseClient.auth.signUp({ email, password });  
+  if (error) throw error;  
+  if (data.session && data.user) {  
+    // SIGNED_IN listener activates the session once.  
+  } else {  
+    authMessage("Pendaftaran berhasil. Cek email untuk verifikasi, lalu masuk menggunakan akun yang sama.");  
+  }  
+}  
+document.getElementById("authForm").addEventListener("submit", async e => {  
+  e.preventDefault();  
+  const btn = document.getElementById("signInBtn");  
+  btn.disabled = true;  
+  try { await signIn(); }  
+  catch (err) { authMessage(err.message || "Gagal masuk.", true); }  
+  finally { btn.disabled = false; }  
+});  
+document.getElementById("signUpBtn").addEventListener("click", async () => {  
+  const btn = document.getElementById("signUpBtn");  
+  if (!document.getElementById("authForm").reportValidity()) return;  
+  btn.disabled = true;  
+  try { await signUp(); }  
+  catch (err) { authMessage(err.message || "Gagal membuat akun.", true); }  
+  finally { btn.disabled = false; }  
+});  
+async function activateCloud(user) {  
+  if (!user || !user.id) return;  
+  if (currentUser && currentUser.id === user.id && activatingUserId === user.id && activationPromise) {  
+    return activationPromise;  
+  }  
+  // Do not run overlapping bootstrap operations for the same account.  
+  if (activationPromise && activatingUserId === user.id) return activationPromise;  
+  activatingUserId = user.id;  
+  currentUser = user;  
+  ACCOUNT_KEY = "siklusku_accounts_v1_" + user.id;  
+  JOURNAL_KEY = "siklusku_journals_v1_" + user.id;  
+  CYCLE_KEY = "siklusku_cycles_v1_" + user.id;  
+  cycles = loadData(CYCLE_KEY, []);  
+  document.body.classList.add("authenticated");  
+  document.getElementById("authWrap").style.display = "none";  
+  activationPromise = (async () => {  
+    await loadCloudData(user.id);  
+    if (currentUser && currentUser.id === user.id) setupRealtimeSync(user.id);  
+  })();  
+  try {  
+    await activationPromise;  
+  } finally {  
+    activationPromise = null;  
+    activatingUserId = null;  
+  }  
+}  
+async function loadCloudData(ownerId) {  
+  if (!currentUser || currentUser.id !== ownerId) return;  
+  setCloudStatus("Menghubungkan dan memeriksa data cloud…");  
+  const { data, error } = await supabaseClient  
+    .from("siklusku_data")  
+    .select("accounts,journals,updated_at")  
+    .eq("user_id", ownerId)  
+    .maybeSingle();  
+  // Ignore a stale response if the active account changed while the request was in flight.  
+  if (!currentUser || currentUser.id !== ownerId) return;  
+  if (error) {  
+    // Preserve this user's isolated local cache; never erase it because cloud read failed.  
+    accounts = loadData(ACCOUNT_KEY, defaults);  
+    journals = loadData(JOURNAL_KEY, []);  
+    renderAllData();  
+    setCloudStatus("Cloud gagal dibaca: " + error.message + ". Data lokal akun ini dipertahankan; periksa koneksi, tabel, dan RLS.", true);  
+    return;  
+  }  
+  if (data) {  
+    applyingCloudData = true;  
+    try {  
+      accounts = Array.isArray(data.accounts) ? data.accounts : [];  
+      journals = Array.isArray(data.journals) ? data.journals : [];  
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));  
+      localStorage.setItem(JOURNAL_KEY, JSON.stringify(journals));  
+    } finally { applyingCloudData = false; }  
+    renderAllData();  
+    setCloudStatus("Tersinkron ke cloud · pembaruan terakhir " + new Date(data.updated_at).toLocaleString("id-ID"));  
+  } else {  
+    // A genuinely new user starts empty; never copy another user's workspace.  
+    applyingCloudData = true;  
+    try {  
+      accounts = [];  
+      journals = [];  
+      localStorage.setItem(ACCOUNT_KEY, "[]");  
+      localStorage.setItem(JOURNAL_KEY, "[]");  
+    } finally { applyingCloudData = false; }  
+    renderAllData();  
+    const { error: saveError } = await supabaseClient.from("siklusku_data").upsert({  
+      user_id: ownerId, accounts: [], journals: [], updated_at: new Date().toISOString()  
+    }, { onConflict: "user_id" });  
+    if (!currentUser || currentUser.id !== ownerId) return;  
+    if (saveError) setCloudStatus("Akun baru kosong, tetapi data awal gagal disimpan ke cloud: " + saveError.message, true);  
+    else setCloudStatus("Akun baru siap · data dimulai dari kosong.");  
+  }  
+}  
   
-<section id="reports" class="hidden">
-<h2>Ekspor Laporan ke Excel</h2>
-<div class="panel">
-<h3>Unduh laporan keuangan berdasarkan tanggal</h3>
-<p class="muted">Pilih rentang tanggal untuk mengekspor laporan ke Excel. Laba Rugi dan Jurnal Umum dihitung dalam rentang tanggal pilihan. Neraca Saldo dan Posisi Keuangan menampilkan saldo sampai dengan tanggal akhir.</p>
-<label for="reportStartDate">Tanggal mulai</label>
-<input type="date" id="reportStartDate" required>
-<label for="reportEndDate">Tanggal akhir</label>
-<input type="date" id="reportEndDate" required>
-<button type="button" class="primary" id="exportReportsExcel">Ekspor Laporan ke Excel (.xlsx)</button>
-<div id="exportReportMessage" aria-live="polite"></div>
-</div>
-</section>
-<section id="backup" class="hidden">
-  <h2>Backup & Pemulihan Data</h2>
-  <p class="muted">Simpan salinan COA dan jurnal dari perangkat ini. Data laptop dan HP terpisah, jadi lakukan ekspor di masing-masing perangkat.</p>
-  <div class="panel">
-    <h3>1. Ekspor Backup</h3>
-    <p class="muted">File JSON berisi daftar akun dan seluruh jurnal yang tersimpan di perangkat ini. Simpan file di tempat aman dan jangan diedit manual.</p>
-    <div id="backupSummary" class="totals">Memuat ringkasan data...</div>
-    <button type="button" class="primary" id="exportBackup">Unduh Backup JSON</button>
-  </div>
-  <div class="panel">
-    <h3>2. Pulihkan dari File Backup</h3>
-    <p class="muted">Fitur ini mengganti COA dan jurnal di perangkat ini dengan isi file backup yang dipilih. Gunakan hanya setelah kamu punya backup terbaru perangkat ini sendiri. Untuk menggabungkan laptop dan HP, ekspor keduanya dahulu lalu gabungkan file-nya sebelum memulihkan.</p>
-    <label for="backupFile">Pilih file backup JSON</label>
-    <input id="backupFile" type="file" accept=".json,application/json">
-    <div id="restorePreview" class="muted" style="margin-top:12px">Belum ada file dipilih.</div>
-    <button type="button" class="danger" id="restoreBackup" disabled style="margin-top:12px">Pulihkan dan Ganti Data Perangkat Ini</button>
-    <p class="muted">Pemulihan tidak dapat dibatalkan dari aplikasi. Pastikan file yang dipilih benar dan backup data saat ini sudah disimpan.</p>
-  </div>
-  <div id="backupMessage"></div>
-</section>
-<section id="dashboard" class="page">
-<div class="dash-hero">
-  <div><p class="dash-eyebrow">PERSONAL ACCOUNTING SYSTEM</p><h2>Keuanganmu, lebih terarah.</h2><p class="muted">Catat transaksi, pantau hasilnya, dan pahami kondisi keuanganmu dari satu tempat.</p></div>
-  <div class="dash-period" id="dashboardPeriod">RINGKASAN KEUANGAN</div>
-</div>
-<div class="profit-card"><p id="dashboardProfitLabel">Balance Laba Bersih</p><strong id="dashboardNetProfit">Rp0</strong><small id="dashboardProfitNote">Berdasarkan seluruh jurnal yang tercatat</small></div>
-<div class="dash-stats">
-  <div class="dash-stat"><span>Jumlah Akun</span><strong id="accountCount">0</strong></div>
-  <div class="dash-stat"><span>Transaksi Jurnal</span><strong id="journalCount">0</strong></div>
-  <div class="dash-stat"><span>Total Debit Jurnal</span><strong id="debitSummary">Rp0</strong></div>
-</div>
-<div class="dash-monthly panel">
-  <div class="dash-monthly-head"><div><h3>Ringkasan jurnal bulanan</h3><p class="muted">Total nilai debit jurnal yang tercatat per bulan.</p></div><span class="dash-monthly-icon">▥</span></div>
-  <div id="dashMonthlySummary" class="dash-monthly-content"><p class="muted">Ringkasan akan tampil setelah data jurnal dimuat.</p></div>
-</div>
-<div class="dash-section-title">
-  <h3>Analisis Keuangan</h3>
-  <span class="muted">Berdasarkan Jurnal Umum</span>
-</div>
-
-<div class="panel">
-  <h3>Arus Kas 2 Mingguan</h3>
-  <p class="muted">Pendapatan dan beban setiap periode 14 hari, dimulai Senin.</p>
-  <div style="position:relative;height:280px">
-    <canvas id="cashflowChart"></canvas>
-  </div>
-</div>
-
-<div class="panel">
-  <h3>Pengeluaran per Kategori</h3>
-  <p class="muted" id="expenseChartPeriod">Pengeluaran periode berjalan.</p>
-  <div style="position:relative;height:280px">
-    <canvas id="expenseChart"></canvas>
-  </div>
-</div>
-
-<div class="panel">
-  <h3>Net Profit Margin (NPM)</h3>
-  <p class="muted">Tren persentase laba bersih terhadap pendapatan.</p>
-  <div style="position:relative;height:280px">
-    <canvas id="npmChart"></canvas>
-  </div>
-</div>
-<div class="dash-section-title"><h3>Catat transaksi</h3><span class="muted">Jurnal double-entry</span></div>
-<div class="dash-journal">
-  <p class="muted" style="margin-top:0">Isi transaksi di sini. Transaksi akan diteruskan ke form Jurnal Umum agar debit-kredit diperiksa sebelum disimpan.</p>
-  <form id="dashQuickJournalForm">
-    <div class="dash-journal-grid">
-      <div><label for="dashDate">Tanggal transaksi</label><input type="date" id="dashDate" required></div>
-      <div><label for="dashType">Jenis transaksi</label><select id="dashType"><option value="Jurnal umum">Jurnal umum</option></select></div>
-      <div class="dash-full"><label for="dashDesc">Keterangan</label><input type="text" id="dashDesc" maxlength="250" required placeholder="Contoh: Pembelian kebutuhan harian"></div>
-      <div><label for="dashDebitAccount">Akun debit</label><select id="dashDebitAccount" required></select></div>
-      <div><label for="dashCreditAccount">Akun kredit</label><select id="dashCreditAccount" required></select></div>
-      <div class="dash-full"><label for="dashAmount">Nominal (Rp)</label><input type="number" id="dashAmount" min="1" step="1" required placeholder="Contoh: 50000"></div>
-      <div class="dash-full"><button type="submit" class="primary">Lanjutkan ke Jurnal Umum →</button></div>
-    </div>
-  </form>
-</div>
-<div class="dash-section-title"><h3>Jurnal Umum</h3><button type="button" class="secondary" id="dashOpenJournal">Buka halaman lengkap</button></div>
-<div class="panel"><p class="muted">Riwayat jurnal terbaru yang sudah tersimpan.</p><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Total</th></tr></thead><tbody id="dashRecentJournals"><tr><td colspan="3">Memuat jurnal…</td></tr></tbody></table></div></div>
-<div class="dash-section-title"><h3>Modul akuntansi</h3><span class="muted">Pilih untuk membuka</span></div>
-<div class="module-grid">
-  <button class="module-card" type="button" data-dash-page="accounts"><span class="module-icon">▤</span><span><strong>Daftar Akun / COA</strong><small>Kelola akun keuangan</small></span></button>
-  <button class="module-card" type="button" data-dash-page="ledger"><span class="module-icon">↔</span><span><strong>Buku Besar</strong><small>Mutasi dan saldo akun</small></span></button>
-  <button class="module-card" type="button" data-dash-page="trialbalance"><span class="module-icon">▦</span><span><strong>Neraca Saldo</strong><small>Periksa keseimbangan saldo</small></span></button>
-  <button class="module-card" type="button" data-dash-page="income"><span class="module-icon">↗</span><span><strong>Laba Rugi</strong><small>Pendapatan, beban, dan hasil</small></span></button>
-  <button class="module-card" type="button" data-dash-page="balanceSheet"><span class="module-icon">▥</span><span><strong>Neraca</strong><small>Posisi keuangan</small></span></button>
-  <button class="module-card" type="button" data-dash-page="reports"><span class="module-icon">▧</span><span><strong>Laporan</strong><small>Ekspor laporan ke Excel</small></span></button>
-</div>
-<div class="dash-section-title"><h3>Backup data</h3></div>
-<button type="button" class="backup-shortcut" data-dash-page="backup"><span><strong>Backup & Pemulihan Data</strong><small>Simpan atau pulihkan salinan data keuanganmu.</small></span><span aria-hidden="true">→</span></button>
-</section>
-</main>
-<footer>SiklusKu · Versi belajar 0.3</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-const SUPABASE_URL = "https://gprvpxsmtjmxfxpdangv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0A97xGjyxBv1Y-VO84sL3g_483XWU4F";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-});
-let currentUser = null;
-let cloudSyncTimer = null;
-let applyingCloudData = false;
-let cloudChannel = null;
-let editingJournalId = null;
-let CYCLE_KEY = "siklusku_cycles_v1";
-let cycles = [];
-let activationPromise = null;
-let activatingUserId = null;
-
-function setCloudStatus(text, isError=false) {
-  const el = document.getElementById("cloudStatus");
-  if (!el) return;
-  el.textContent = text;
-  el.style.display = "block";
-  el.style.background = isError ? "#fee2e2" : "#eef2f0";
-  el.style.color = isError ? "#991b1b" : "#173b35";
-}
-function authMessage(text, error=false) {
-  const el = document.getElementById("authMessage");
-  el.className = "message " + (error ? "error" : "success");
-  el.textContent = text;
-}
-async function signIn() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) throw error;
-  // SIGNED_IN listener activates the session once; avoid concurrent duplicate loading.
-}
-async function signUp() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const { data, error } = await supabaseClient.auth.signUp({ email, password });
-  if (error) throw error;
-  if (data.session && data.user) {
-    // SIGNED_IN listener activates the session once.
-  } else {
-    authMessage("Pendaftaran berhasil. Cek email untuk verifikasi, lalu masuk menggunakan akun yang sama.");
-  }
-}
-document.getElementById("authForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const btn = document.getElementById("signInBtn");
-  btn.disabled = true;
-  try { await signIn(); }
-  catch (err) { authMessage(err.message || "Gagal masuk.", true); }
-  finally { btn.disabled = false; }
-});
-document.getElementById("signUpBtn").addEventListener("click", async () => {
-  const btn = document.getElementById("signUpBtn");
-  if (!document.getElementById("authForm").reportValidity()) return;
-  btn.disabled = true;
-  try { await signUp(); }
-  catch (err) { authMessage(err.message || "Gagal membuat akun.", true); }
-  finally { btn.disabled = false; }
-});
-async function activateCloud(user) {
-  if (!user || !user.id) return;
-  if (currentUser && currentUser.id === user.id && activatingUserId === user.id && activationPromise) {
-    return activationPromise;
-  }
-  // Do not run overlapping bootstrap operations for the same account.
-  if (activationPromise && activatingUserId === user.id) return activationPromise;
-  activatingUserId = user.id;
-  currentUser = user;
-  ACCOUNT_KEY = "siklusku_accounts_v1_" + user.id;
-  JOURNAL_KEY = "siklusku_journals_v1_" + user.id;
-  CYCLE_KEY = "siklusku_cycles_v1_" + user.id;
-  cycles = loadData(CYCLE_KEY, []);
-  document.body.classList.add("authenticated");
-  document.getElementById("authWrap").style.display = "none";
-  activationPromise = (async () => {
-    await loadCloudData(user.id);
-    if (currentUser && currentUser.id === user.id) setupRealtimeSync(user.id);
-  })();
-  try {
-    await activationPromise;
-  } finally {
-    activationPromise = null;
-    activatingUserId = null;
-  }
-}
-async function loadCloudData(ownerId) {
-  if (!currentUser || currentUser.id !== ownerId) return;
-  setCloudStatus("Menghubungkan dan memeriksa data cloud…");
-  const { data, error } = await supabaseClient
-    .from("siklusku_data")
-    .select("accounts,journals,updated_at")
-    .eq("user_id", ownerId)
-    .maybeSingle();
-  // Ignore a stale response if the active account changed while the request was in flight.
-  if (!currentUser || currentUser.id !== ownerId) return;
-  if (error) {
-    // Preserve this user's isolated local cache; never erase it because cloud read failed.
-    accounts = loadData(ACCOUNT_KEY, defaults);
-    journals = loadData(JOURNAL_KEY, []);
-    renderAllData();
-    setCloudStatus("Cloud gagal dibaca: " + error.message + ". Data lokal akun ini dipertahankan; periksa koneksi, tabel, dan RLS.", true);
-    return;
-  }
-  if (data) {
-    applyingCloudData = true;
-    try {
-      accounts = Array.isArray(data.accounts) ? data.accounts : [];
-      journals = Array.isArray(data.journals) ? data.journals : [];
-      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));
-      localStorage.setItem(JOURNAL_KEY, JSON.stringify(journals));
-    } finally { applyingCloudData = false; }
-    renderAllData();
-    setCloudStatus("Tersinkron ke cloud · pembaruan terakhir " + new Date(data.updated_at).toLocaleString("id-ID"));
-  } else {
-    // A genuinely new user starts empty; never copy another user's workspace.
-    applyingCloudData = true;
-    try {
-      accounts = [];
-      journals = [];
-      localStorage.setItem(ACCOUNT_KEY, "[]");
-      localStorage.setItem(JOURNAL_KEY, "[]");
-    } finally { applyingCloudData = false; }
-    renderAllData();
-    const { error: saveError } = await supabaseClient.from("siklusku_data").upsert({
-      user_id: ownerId, accounts: [], journals: [], updated_at: new Date().toISOString()
-    }, { onConflict: "user_id" });
-    if (!currentUser || currentUser.id !== ownerId) return;
-    if (saveError) setCloudStatus("Akun baru kosong, tetapi data awal gagal disimpan ke cloud: " + saveError.message, true);
-    else setCloudStatus("Akun baru siap · data dimulai dari kosong.");
-  }
-}
-
-function scheduleCloudSync() {
-  if (!currentUser || applyingCloudData) return;
-  clearTimeout(cloudSyncTimer);
-  const ownerId = currentUser.id;
-  // Snapshot data pada saat perubahan dibuat, bukan saat timer selesai.
-  const accountsSnapshot = JSON.parse(JSON.stringify(accounts));
-  const journalsSnapshot = JSON.parse(JSON.stringify(journals));
-  setCloudStatus("Ada perubahan · menunggu sinkronisasi…");
-  cloudSyncTimer = setTimeout(async () => {
-    // Jangan pernah mengirim data bila sesi berubah saat timer menunggu.
-    if (!currentUser || currentUser.id !== ownerId) return;
-    try {
-      const { error } = await supabaseClient.from("siklusku_data").upsert({
-        user_id: ownerId, accounts: accountsSnapshot, journals: journalsSnapshot,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "user_id" });
-      if (error) throw error;
-      if (currentUser && currentUser.id === ownerId) {
-        setCloudStatus("Tersinkron ke cloud · " + new Date().toLocaleTimeString("id-ID"));
-      }
-    } catch (err) {
-      if (currentUser && currentUser.id === ownerId) {
-        setCloudStatus("Sinkronisasi gagal: " + (err.message || "periksa koneksi dan konfigurasi database"), true);
-      }
-    }
-  }, 700);
-}
-function setupRealtimeSync(ownerId) {
-  if (!currentUser || currentUser.id !== ownerId) return;
-  if (cloudChannel) supabaseClient.removeChannel(cloudChannel);
-  cloudChannel = supabaseClient.channel("siklusku-data-" + ownerId)
-    .on("postgres_changes", {
-      event: "UPDATE", schema: "public", table: "siklusku_data",
-      filter: "user_id=eq." + ownerId
-    }, payload => {
-      const row = payload.new;
-      if (!currentUser || currentUser.id !== ownerId || !row || row.user_id !== ownerId) return;
-      applyingCloudData = true;
-      accounts = Array.isArray(row.accounts) ? row.accounts : accounts;
-      journals = Array.isArray(row.journals) ? row.journals : journals;
-      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));
-      localStorage.setItem(JOURNAL_KEY, JSON.stringify(journals));
-      applyingCloudData = false;
-      renderAllData();
-      setCloudStatus("Data terbaru dari perangkat lain diterima · " + new Date().toLocaleTimeString("id-ID"));
-    })
-    .subscribe();
-}
-async function signOutCloud() {
-  intentionalSignOut = true;
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) {
-    intentionalSignOut = false;
-    setCloudStatus("Gagal keluar: " + error.message, true);
-    return;
-  }
-  currentUser = null;
-  clearTimeout(cloudSyncTimer);
-  if (cloudChannel) {
-    await supabaseClient.removeChannel(cloudChannel);
-    cloudChannel = null;
-  }
-  document.body.classList.remove("authenticated");
-  document.getElementById("authWrap").style.display = "block";
-  setCloudStatus("Kamu sudah keluar dari SiklusKu Cloud.");
-}
-
-let ACCOUNT_KEY = "siklusku_accounts_v1";
-let JOURNAL_KEY = "siklusku_journals_v1";
-
-const defaults = [];
-
-function loadData(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    if (value !== null) {
-      const parsed = JSON.parse(value);
-      if (Array.isArray(parsed)) return parsed;
-    }
-  } catch (e) {
-    console.error("Gagal membaca data", e);
-  }
-  return fallback.map(x => ({...x}));
-}
-
-let accounts = loadData(ACCOUNT_KEY, defaults);
-let journals = loadData(JOURNAL_KEY, []);
-
-function saveData(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-    if (key === ACCOUNT_KEY || key === JOURNAL_KEY) scheduleCloudSync();
-    return true;
-  } catch (e) {
-    alert("Data gagal disimpan. Periksa penyimpanan browser.");
-    return false;
-  }
-}
-
-function rupiah(value) {
-  return new Intl.NumberFormat("id-ID", {
-    style:"currency", currency:"IDR", maximumFractionDigits:0
-  }).format(value);
-}
-
-// Helpers used by the Dashboard recent-journal list.
-function formatRupiah(value) {
-  return rupiah(Number(value) || 0);
-}
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[character]));
-}
-
-function localDate() {
-  const now = new Date();
-  const offset = now.getTimezoneOffset();
-  return new Date(now.getTime() - offset * 60000)
-    .toISOString().slice(0,10);
-}
-
-function message(id, text, error=false) {
-  const box = document.getElementById(id);
-  box.className = "message " + (error ? "error" : "success");
-  box.textContent = text;
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
-    document.getElementById(button.dataset.page).classList.remove("hidden");
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-  });
-});
-
-function renderAccounts() {
-  const rows = document.getElementById("accountRows");
-  rows.replaceChildren();
-
-  accounts.forEach(a => {
-    const tr = document.createElement("tr");
-    [a.code,a.name,a.group,a.normal].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-
-    const td = document.createElement("td");
-    const btn = document.createElement("button");
-    btn.className = "danger";
-    btn.textContent = "Hapus";
-    btn.addEventListener("click", () => {
-      if (journals.some(j => j.lines.some(line => line.accountId === a.id))) {
-        message("accountMessage", "Akun sudah digunakan dalam jurnal. Akun tidak dapat dihapus.", true);
-        return;
-      }
-      if (!confirm("Hapus akun " + a.name + "?")) return;
-      const old = accounts;
-      accounts = accounts.filter(x => x.id !== a.id);
-      if (saveData(ACCOUNT_KEY, accounts)) {
-        renderAccounts();
-        message("accountMessage", "Akun berhasil dihapus.");
-      } else accounts = old;
-    });
-    td.appendChild(btn);
-    tr.appendChild(td);
-    rows.appendChild(tr);
-  });
-
-  if (document.getElementById("ledgerAccount")) {   renderLedgerOptions(); }
-}
-
-document.getElementById("group").addEventListener("change", () => {
-  const normalByGroup = {
-    Aset:"Debit", Liabilitas:"Kredit", Ekuitas:"Kredit",
-    Pendapatan:"Kredit", Beban:"Debit"
-  };
-  document.getElementById("normal").value =
-    normalByGroup[document.getElementById("group").value];
-});
-
-document.getElementById("accountForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const code = document.getElementById("code").value.trim();
-  const name = document.getElementById("name").value.trim();
-  const group = document.getElementById("group").value;
-  const normal = document.getElementById("normal").value;
-  const expected = {
-    Aset:"Debit", Liabilitas:"Kredit", Ekuitas:"Kredit",
-    Pendapatan:"Kredit", Beban:"Debit"
-  };
-
-  if (accounts.some(a => a.code.toLowerCase() === code.toLowerCase())) {
-    message("accountMessage", "Kode akun sudah digunakan.", true);
-    return;
-  }
-  if (normal !== expected[group]) {
-    message("accountMessage", "Saldo normal tidak sesuai kelompok akun.", true);
-    return;
-  }
-
-  const old = accounts;
-  accounts = [...accounts, {
-    id:"acc-" + Date.now() + "-" + Math.random().toString(16).slice(2),
-    code,name,group,normal
-  }];
-
-  if (saveData(ACCOUNT_KEY, accounts)) {
-    renderAccounts();
-    e.target.reset();
-    document.getElementById("normal").value = "Debit";
-    message("accountMessage", "Akun berhasil disimpan.");
-    refreshAccountOptions();
-  } else accounts = old;
-});
-
-function fillAccountSelect(select) {
-  if (!select) return;
-  const current = select.value;
-  select.replaceChildren();
-
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = "-- Pilih akun --";
-  select.appendChild(first);
-
-  accounts.forEach(a => {
-    const option = document.createElement("option");
-    option.value = String(a.id);
-    option.textContent = a.code + " - " + a.name;
-    select.appendChild(option);
-  });
-
-  if (accounts.some(a => String(a.id) === current)) select.value = current;
-  else select.value = "";
-}
-
-function refreshAccountOptions() {
-  document.querySelectorAll(".account-select").forEach(fillAccountSelect);
-  fillAccountSelect(document.getElementById("dashDebitAccount"));
-  fillAccountSelect(document.getElementById("dashCreditAccount"));
-}
-
-
-
-function formatAngka(input) {
-  const angka = input.value.replace(/\D/g, "");
-
-  input.value = angka
-    ? angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-    : "";
-}
-
-function bacaAngka(input) {
-  return Number(input.value.replace(/\D/g, "")) || 0;
-}
-
-
-function saveCycles() {
-  try { localStorage.setItem(CYCLE_KEY, JSON.stringify(cycles)); renderCycles(); return true; }
-  catch (e) { message("cycleMessage", "Siklus gagal disimpan di browser.", true); return false; }
-}
-function refreshCycleAccountOptions() {
-  ["cycleDebit","cycleCredit"].forEach(id => {
-    const sel = document.getElementById(id); const prev = sel.value; sel.replaceChildren();
-    const blank = document.createElement("option"); blank.value=""; blank.textContent="-- Pilih akun --"; sel.appendChild(blank);
-    accounts.forEach(a => { const o=document.createElement("option"); o.value=a.id; o.textContent=a.code+" - "+a.name; sel.appendChild(o); });
-    if (accounts.some(a=>a.id===prev)) sel.value=prev;
-  });
-}
-function renderCycles() {
-  const pick=document.getElementById("cyclePick"); if(!pick) return;
-  const previous=pick.value; pick.replaceChildren();
-  const blank=document.createElement("option"); blank.value=""; blank.textContent="-- Pilih siklus --"; pick.appendChild(blank);
-  cycles.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;pick.appendChild(o)});
-  if(cycles.some(c=>c.id===previous))pick.value=previous;
-  const list=document.getElementById("cycleList"); list.replaceChildren();
-  cycles.forEach(c=>{
-    const row=document.createElement("div"); row.className="line";
-    const d=document.createElement("div");
-    const debit=accounts.find(a=>a.id===c.debitId), credit=accounts.find(a=>a.id===c.creditId);
-    d.textContent=c.name+" · Debit: "+(debit?debit.name:"akun tidak tersedia")+" · Kredit: "+(credit?credit.name:"akun tidak tersedia");
-    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Hapus siklus";del.style.marginTop="8px";
-    del.addEventListener("click",()=>{if(confirm("Hapus siklus "+c.name+"?")){cycles=cycles.filter(x=>x.id!==c.id);saveCycles();}});
-    row.append(d,del);list.appendChild(row);
-  });
-}
-document.getElementById("cycleForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const name=document.getElementById("cycleName").value.trim();
-  const desc=document.getElementById("cycleDesc").value.trim();
-  const debitId=document.getElementById("cycleDebit").value, creditId=document.getElementById("cycleCredit").value;
-  if(!debitId||!creditId||debitId===creditId){message("cycleMessage","Pilih dua akun berbeda untuk debit dan kredit.",true);return;}
-  cycles.push({id:"cy-"+Date.now()+"-"+Math.random().toString(16).slice(2),name,desc,debitId,creditId});
-  if(saveCycles()){e.target.reset();message("cycleMessage","Siklus berhasil disimpan.");}
-});
-document.getElementById("applyCycle").addEventListener("click",()=>{
-  const c=cycles.find(x=>x.id===document.getElementById("cyclePick").value);
-  const amount=Number(document.getElementById("cycleAmount").value);
-  if(!c){message("cycleMessage","Pilih siklus terlebih dahulu.",true);return;}
-  if(!Number.isFinite(amount)||amount<=0){message("cycleMessage","Masukkan nominal lebih dari nol.",true);return;}
-  const da=accounts.find(a=>a.id===c.debitId), ca=accounts.find(a=>a.id===c.creditId);
-  if(!da||!ca){message("cycleMessage","Akun pada siklus tidak ditemukan. Perbarui siklus ini.",true);return;}
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="journal"));
-  document.querySelectorAll("main section").forEach(sec=>sec.classList.add("hidden"));document.getElementById("journal").classList.remove("hidden");
-  document.getElementById("jDesc").value=c.desc||c.name;
-  const lines=document.getElementById("journalLines");lines.replaceChildren();addJournalLine();addJournalLine();
-  const els=[...lines.querySelectorAll(".line")];els[0].querySelector(".account-select").value=c.debitId;els[0].querySelector(".debit-input").value=String(amount);els[1].querySelector(".account-select").value=c.creditId;els[1].querySelector(".credit-input").value=String(amount);
-  updateTotals();message("cycleMessage","Jurnal terisi otomatis. Periksa tanggal dan keterangan, lalu simpan jurnal.");
-});
-
-function addJournalLine() {
-  const container = document.getElementById("journalLines");
-  const line = document.createElement("div");
-  line.className = "line";
-
-  const title = document.createElement("div");
-  title.className = "line-title";
-  const heading = document.createElement("strong");
-  heading.textContent = "Baris akun";
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.className = "danger";
-  remove.textContent = "Hapus baris";
-  remove.addEventListener("click", () => {
-    line.remove();
-    renumberLines();
-    updateTotals();
-  });
-  title.append(heading, remove);
-  line.appendChild(title);
-
-  const grid = document.createElement("div");
-  grid.className = "line-grid";
-
-  const accountWrap = document.createElement("div");
-  const accountLabel = document.createElement("label");
-  accountLabel.textContent = "Akun";
-  const select = document.createElement("select");
-  select.className = "account-select";
-  select.required = true;
-  accountLabel.appendChild(select);
-  accountWrap.appendChild(accountLabel);
-
-  const debitWrap = document.createElement("div");
-  const debitLabel = document.createElement("label");
-  debitLabel.textContent = "Debit (ribuan Rp)";
-  const debit = document.createElement("input");
-  debit.type = "number";
-  debit.inputMode = "numeric";
-  debit.min = "0";
-  debit.step = "1";
-  debit.placeholder = "0";
-  debit.className = "debit-input";
-  debitLabel.appendChild(debit);
-  debitWrap.appendChild(debitLabel);
-
-  const creditWrap = document.createElement("div");
-  const creditLabel = document.createElement("label");
-  creditLabel.textContent = "Kredit (ribuan Rp)";
-  const credit = document.createElement("input");
-  credit.type = "text"; credit.inputMode = "numeric";
-  credit.min = "0";
-  credit.step = "1";
-  credit.placeholder = "0";
-  credit.className = "credit-input";
-  creditLabel.appendChild(credit);
-  creditWrap.appendChild(creditLabel);
-
+function scheduleCloudSync() {  
+  if (!currentUser || applyingCloudData) return;  
+  clearTimeout(cloudSyncTimer);  
+  const ownerId = currentUser.id;  
+  // Snapshot data pada saat perubahan dibuat, bukan saat timer selesai.  
+  const accountsSnapshot = JSON.parse(JSON.stringify(accounts));  
+  const journalsSnapshot = JSON.parse(JSON.stringify(journals));  
+  setCloudStatus("Ada perubahan · menunggu sinkronisasi…");  
+  cloudSyncTimer = setTimeout(async () => {  
+    // Jangan pernah mengirim data bila sesi berubah saat timer menunggu.  
+    if (!currentUser || currentUser.id !== ownerId) return;  
+    try {  
+      const { error } = await supabaseClient.from("siklusku_data").upsert({  
+        user_id: ownerId, accounts: accountsSnapshot, journals: journalsSnapshot,  
+        updated_at: new Date().toISOString()  
+      }, { onConflict: "user_id" });  
+      if (error) throw error;  
+      if (currentUser && currentUser.id === ownerId) {  
+        setCloudStatus("Tersinkron ke cloud · " + new Date().toLocaleTimeString("id-ID"));  
+      }  
+    } catch (err) {  
+      if (currentUser && currentUser.id === ownerId) {  
+        setCloudStatus("Sinkronisasi gagal: " + (err.message || "periksa koneksi dan konfigurasi database"), true);  
+      }  
+    }  
+  }, 700);  
+}  
+function setupRealtimeSync(ownerId) {  
+  if (!currentUser || currentUser.id !== ownerId) return;  
+  if (cloudChannel) supabaseClient.removeChannel(cloudChannel);  
+  cloudChannel = supabaseClient.channel("siklusku-data-" + ownerId)  
+    .on("postgres_changes", {  
+      event: "UPDATE", schema: "public", table: "siklusku_data",  
+      filter: "user_id=eq." + ownerId  
+    }, payload => {  
+      const row = payload.new;  
+      if (!currentUser || currentUser.id !== ownerId || !row || row.user_id !== ownerId) return;  
+      applyingCloudData = true;  
+      accounts = Array.isArray(row.accounts) ? row.accounts : accounts;  
+      journals = Array.isArray(row.journals) ? row.journals : journals;  
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));  
+      localStorage.setItem(JOURNAL_KEY, JSON.stringify(journals));  
+      applyingCloudData = false;  
+      renderAllData();  
+      setCloudStatus("Data terbaru dari perangkat lain diterima · " + new Date().toLocaleTimeString("id-ID"));  
+    })  
+    .subscribe();  
+}  
+async function signOutCloud() {  
+  intentionalSignOut = true;  
+  const { error } = await supabaseClient.auth.signOut();  
+  if (error) {  
+    intentionalSignOut = false;  
+    setCloudStatus("Gagal keluar: " + error.message, true);  
+    return;  
+  }  
+  currentUser = null;  
+  clearTimeout(cloudSyncTimer);  
+  if (cloudChannel) {  
+    await supabaseClient.removeChannel(cloudChannel);  
+    cloudChannel = null;  
+  }  
+  document.body.classList.remove("authenticated");  
+  document.getElementById("authWrap").style.display = "block";  
+  setCloudStatus("Kamu sudah keluar dari SiklusKu Cloud.");  
+}  
   
-debit.addEventListener("focus", () => {
-  debit.value = debit.value.replace(/\./g, "");
-});
-
-debit.addEventListener("input", () => {
-  if (bacaAngka(debit) > 0) credit.value = "";
-  updateTotals();
-});
-
-debit.addEventListener("blur", () => {
-  formatAngka(debit);
-});
-
-credit.addEventListener("focus", () => {
-  credit.value = credit.value.replace(/\./g, "");
-});
-
-credit.addEventListener("input", () => {
-  if (bacaAngka(credit) > 0) debit.value = "";
-  updateTotals();
-});
-
-credit.addEventListener("blur", () => {
-  formatAngka(credit);
-});
-
-  grid.append(accountWrap, debitWrap, creditWrap);
-  line.appendChild(grid);
-  container.appendChild(line);
-  refreshAccountOptions();
-  renumberLines();
-}
-
-function renumberLines() {
-  document.querySelectorAll("#journalLines .line").forEach((line,i) => {
-    line.querySelector("strong").textContent = "Baris akun " + (i+1);
-  });
-}
-
-function getTotals() {
-  let debit = 0;
-  let credit = 0;
-
-  document.querySelectorAll(".debit-input").forEach(input => {
-    debit += bacaAngka(input);
-  });
-
-  document.querySelectorAll(".credit-input").forEach(input => {
-    credit += bacaAngka(input);
-  });
-
-  return { debit, credit };
-}
-
-function updateTotals() {
-  const t = getTotals();
-  document.getElementById("totalDebit").textContent = rupiah(t.debit);
-  document.getElementById("totalCredit").textContent = rupiah(t.credit);
-  const status = document.getElementById("balanceStatus");
-  if (t.debit === t.credit && t.debit > 0) {
-    status.textContent = "✓ Seimbang";
-    status.style.color = "#166534";
-  } else {
-    status.textContent = "Belum seimbang";
-    status.style.color = "#991b1b";
-  }
-}
-
-document.getElementById("addLine").addEventListener("click", addJournalLine);
-
-document.getElementById("journalForm").addEventListener("submit", e => {
-  e.preventDefault();
-
-  const date = document.getElementById("jDate").value;
-  const ref = document.getElementById("jRef").value.trim();
-  const desc = document.getElementById("jDesc").value.trim();
-  const lineElements = [...document.querySelectorAll("#journalLines .line")];
-  const lines = [];
-
-  if (lineElements.length < 2) {
-    message("journalMessage", "Jurnal harus memiliki minimal dua baris akun.", true);
-    return;
-  }
-
-  for (const element of lineElements) {
-    const accountId = element.querySelector(".account-select").value;
-    const debitInput = element.querySelector(".debit-input");
-    const creditInput = element.querySelector(".credit-input");
-    const debit = bacaAngka(debitInput);
-const credit = bacaAngka(creditInput);
-
-    if (!accountId) {
-      message("journalMessage", "Pilih akun untuk setiap baris.", true);
-      return;
-    }
-    if (debit < 0 || credit < 0 || (debit > 0 && credit > 0) ||
-        (debit === 0 && credit === 0)) {
-      message("journalMessage", "Setiap baris harus berisi debit atau kredit positif, bukan keduanya.", true);
-      return;
-    }
-
-    const account = accounts.find(a => a.id === accountId);
-    if (!account) {
-      message("journalMessage", "Akun tidak ditemukan. Periksa daftar akun.", true);
-      return;
-    }
-    lines.push({accountId,code:account.code,name:account.name,debit,credit});
-  }
-
-  const totalDebit = lines.reduce((sum,line) => sum + line.debit, 0);
-  const totalCredit = lines.reduce((sum,line) => sum + line.credit, 0);
-
-  if (totalDebit <= 0 || totalDebit !== totalCredit) {
-    message("journalMessage", "Jurnal belum seimbang. Total debit harus sama dengan total kredit dan lebih dari nol.", true);
-    return;
-  }
-
-  const entry = {
-    id: editingJournalId || ("j-" + Date.now() + "-" + Math.random().toString(16).slice(2)),
-    date,ref,desc,lines,totalDebit,totalCredit
-  };
-
-  const old = journals;
-  journals = editingJournalId ? journals.map(j=>j.id===editingJournalId?entry:j) : [entry,...journals];
-  if (saveData(JOURNAL_KEY, journals)) {
-    editingJournalId = null;
-    document.querySelector('#journalForm button[type="submit"]').textContent = "Simpan Jurnal";
-    renderJournals();
-    e.target.reset();
-    document.getElementById("jDate").value = localDate();
-    document.getElementById("journalLines").replaceChildren();
-    addJournalLine();
-    addJournalLine();
-    updateTotals();
-    message("journalMessage", "Jurnal berhasil disimpan.");
-  } else journals = old;
-});
-
-const todayForClosing = localDate();
-document.getElementById("closingDate").value = todayForClosing;
-document.getElementById("makeClosing").addEventListener("click",()=>{
-  const date=document.getElementById("closingDate").value;
-  if(!date){message("closingMessage","Pilih tanggal pencatatan jurnal penutup.",true);return;}
-  const period=date.slice(0,7);
-  const periodJournals=journals.filter(j=>String(j.date||"").slice(0,7)===period);
-  if(periodJournals.some(j=>j.closing || String(j.ref||"").startsWith("PENUTUP-"))){
-    message("closingMessage","Periode "+period+" sudah memiliki jurnal penutup. Hapus atau koreksi jurnal penutup yang ada sebelum membuat ulang.",true);return;
-  }
-  const revenue=accounts.filter(a=>a.group==="Pendapatan");
-  const expense=accounts.filter(a=>a.group==="Beban");
-  const totals=new Map();
-  periodJournals.forEach(j=>(j.lines||[]).forEach(l=>{
-    const cur=totals.get(l.accountId)||{debit:0,credit:0};cur.debit+=Number(l.debit)||0;cur.credit+=Number(l.credit)||0;totals.set(l.accountId,cur);
-  }));
-  const activeRevenue=revenue.map(a=>({...a,amount:Math.max(0,(totals.get(a.id)?.credit||0)-(totals.get(a.id)?.debit||0))})).filter(a=>a.amount>0);
-  const activeExpense=expense.map(a=>({...a,amount:Math.max(0,(totals.get(a.id)?.debit||0)-(totals.get(a.id)?.credit||0))})).filter(a=>a.amount>0);
-  if(!activeRevenue.length&&!activeExpense.length){message("closingMessage","Tidak ditemukan saldo pendapatan atau beban pada periode "+period+".",true);return;}
-  const summary=accounts.find(a=>a.name.toLowerCase().includes("ikhtisar laba rugi"));
-  if(!summary){message("closingMessage","Tambahkan akun bernama 'Ikhtisar Laba Rugi' terlebih dahulu agar jurnal penutup dibuat dengan benar.",true);return;}
-  if(!confirm("Tutup periode "+period+"? Akan dibuat jurnal penutup untuk "+activeRevenue.length+" akun pendapatan dan "+activeExpense.length+" akun beban, bertanggal "+date+"."))return;
-  const made=[];
-  if(activeRevenue.length){
-    const lines=activeRevenue.map(a=>({accountId:a.id,code:a.code,name:a.name,debit:a.amount,credit:0}));
-    const total=lines.reduce((sum,l)=>sum+l.debit,0);lines.push({accountId:summary.id,code:summary.code,name:summary.name,debit:0,credit:total});
-    made.push({id:"j-close-rev-"+Date.now(),date,ref:"PENUTUP-PENDAPATAN-"+period,desc:"Jurnal penutup pendapatan "+period,lines,totalDebit:total,totalCredit:total,closing:true,closingPeriod:period});
-  }
-  if(activeExpense.length){
-    const lines=[{accountId:summary.id,code:summary.code,name:summary.name,debit:activeExpense.reduce((sum,a)=>sum+a.amount,0),credit:0},...activeExpense.map(a=>({accountId:a.id,code:a.code,name:a.name,debit:0,credit:a.amount}))];
-    const total=lines.reduce((sum,l)=>sum+l.debit,0);made.push({id:"j-close-exp-"+Date.now()+"-2",date,ref:"PENUTUP-BEBAN-"+period,desc:"Jurnal penutup beban "+period,lines,totalDebit:total,totalCredit:total,closing:true,closingPeriod:period});
-  }
-  const old=journals;journals=[...made,...journals];
-  if(saveData(JOURNAL_KEY,journals)){renderJournals();renderAllData();message("closingMessage","Berhasil menutup pendapatan dan beban periode "+period+". Periksa jurnal penutup pada riwayat jurnal.");}
-  else journals=old;
-});
-
-function renderJournals() {
-  const rows = document.getElementById("journalRows");
-  rows.replaceChildren();
-
-  journals.forEach(j => {
-    const tr = document.createElement("tr");
-
-    const dateCell = document.createElement("td");
-    dateCell.textContent = j.date + (j.ref ? "\n" + j.ref : "");
-    dateCell.style.whiteSpace = "pre-line";
-
-    const descCell = document.createElement("td");
-    descCell.textContent = j.desc;
-
-    const linesCell = document.createElement("td");
-    j.lines.forEach((line,index) => {
-      const p = document.createElement("div");
-      p.textContent = line.code + " " + line.name + " — " +
-        (line.debit > 0 ? "D " + rupiah(line.debit) : "K " + rupiah(line.credit));
-      linesCell.appendChild(p);
-    });
-
-    const totalCell = document.createElement("td");
-    totalCell.className = "num";
-    totalCell.textContent = rupiah(j.totalDebit);
-
-    const actionCell = document.createElement("td");
-    const editBtn = document.createElement("button");
-    editBtn.className = "secondary"; editBtn.textContent = "Edit"; editBtn.type = "button";
-    editBtn.addEventListener("click", () => {
-      editingJournalId = j.id;
-      document.getElementById("jDate").value = j.date || localDate();
-      document.getElementById("jRef").value = j.ref || "";
-      document.getElementById("jDesc").value = j.desc || "";
-      const container=document.getElementById("journalLines"); container.replaceChildren();
-      (j.lines||[]).forEach(line=>{
-        addJournalLine(); const el=container.lastElementChild;
-        el.querySelector(".account-select").value=line.accountId;
-        el.querySelector(".debit-input").value=line.debit>0?String(line.debit):"";
-        el.querySelector(".credit-input").value=line.credit>0?String(line.credit):"";
-      });
-      if((j.lines||[]).length===0){addJournalLine();addJournalLine();}
-      updateTotals(); document.querySelector('#journalForm button[type="submit"]').textContent="Simpan Perubahan";
-      document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="journal"));
-      document.querySelectorAll("main section").forEach(sec=>sec.classList.add("hidden"));document.getElementById("journal").classList.remove("hidden");
-      message("journalMessage","Mode edit aktif. Simpan perubahan setelah selesai.");
-    });
-    const btn = document.createElement("button");
-    btn.className = "danger";
-    btn.textContent = "Hapus";
-    btn.addEventListener("click", () => {
-      if (!confirm("Hapus jurnal " + (j.ref || j.date) + "?")) return;
-      const old = journals;
-      journals = journals.filter(x => x.id !== j.id);
-      if (saveData(JOURNAL_KEY, journals)) {
-        renderJournals();
-        message("journalMessage", "Jurnal berhasil dihapus.");
-      } else journals = old;
-    });
-    actionCell.append(editBtn, btn);
-
-    tr.append(dateCell,descCell,linesCell,totalCell,actionCell);
-    rows.appendChild(tr);
-  });
-
-  document.getElementById("journalCount").textContent = journals.length;
-  const sum = journals.reduce((total,j) => total + j.totalDebit,0);
-  document.getElementById("debitSummary").textContent = rupiah(sum);
-}
-
-document.getElementById("jDate").value = localDate();
-renderAccounts();
-renderJournals();
-renderLedgerOptions();
-renderTrialBalance(); 
-renderIncomeStatement();
-renderBalanceSheet();
-updateDashboardSummary();
-refreshCycleAccountOptions();
-renderCycles();
-renderDashboardCharts();
-
-function exportReportsExcel() {
-  const status = document.getElementById("exportReportMessage");
-  if (!window.XLSX) {
-    status.textContent = "Fitur Excel belum termuat. Periksa koneksi internet, lalu muat ulang halaman.";
-    status.className = "message error";
-    return;
-  }
-  const startDate = document.getElementById("reportStartDate").value;
-  const endDate = document.getElementById("reportEndDate").value;
-  if (!startDate || !endDate) {
-    status.textContent = "Pilih tanggal mulai dan tanggal akhir terlebih dahulu.";
-    status.className = "message error";
-    return;
-  }
-  if (startDate > endDate) {
-    status.textContent = "Tanggal mulai tidak boleh melewati tanggal akhir.";
-    status.className = "message error";
-    return;
-  }
-
-  // Laporan aktivitas menggunakan rentang tanggal; laporan posisi menggunakan saldo sampai tanggal akhir.
-  const periodJournals = journals.filter(j => String(j.date || "") >= startDate && String(j.date || "") <= endDate);
-  const asOfJournals = journals.filter(j => String(j.date || "") <= endDate);
-  const wb = XLSX.utils.book_new();
-  const fmt = value => Number(value) || 0;
-  const addSheet = (name, rows, widths) => {
-    const ws = XLSX.utils.aoa_to_sheet(rows);
-    ws["!cols"] = widths.map(w => ({wch:w}));
-    XLSX.utils.book_append_sheet(wb, ws, name);
-    return ws;
-  };
-  const accountTotals = (source, account) => {
-    let debit = 0, credit = 0;
-    source.forEach(j => (j.lines || []).forEach(line => {
-      if (String(line.accountId) === String(account.id)) {
-        debit += fmt(line.debit);
-        credit += fmt(line.credit);
-      }
-    }));
-    return {debit, credit};
-  };
-  const titleRows = (title) => [[title],["Periode aktivitas", startDate + " s.d. " + endDate],["Saldo posisi per",endDate], ["Diekspor pada",new Date().toLocaleString("id-ID")],[]];
-
-  // Neraca Saldo: saldo kumulatif sampai tanggal akhir.
-  const tbRows = [...titleRows("NERACA SALDO") , ["Kode Akun","Nama Akun","Kelompok","Debit","Kredit"]];
-  let totalDebit = 0, totalCredit = 0;
-  accounts.forEach(a => {
-    const t = accountTotals(asOfJournals,a), net = t.debit - t.credit;
-    const debit = Math.max(net,0), credit = Math.max(-net,0);
-    totalDebit += debit; totalCredit += credit;
-    tbRows.push([a.code,a.name,a.group,debit,credit]);
-  });
-  tbRows.push(["TOTAL","","",totalDebit,totalCredit]);
-  addSheet("Neraca Saldo",tbRows,[16,30,20,18,18]);
-
-  // Laba Rugi: hanya transaksi di dalam rentang yang dipilih.
-  const incomeRows = [...titleRows("LAPORAN LABA RUGI"),["Nama Akun Pendapatan","Jumlah"]];
-  let totalRevenue=0,totalExpense=0;
-  const revenues=[], expenses=[];
-  accounts.forEach(a=>{
-    const group=String(a.group||"").toLowerCase();
-    const t=accountTotals(periodJournals,a);
-    if(group.includes("pendapatan")) { const v=t.credit-t.debit; if(v!==0) revenues.push([a.name,v]); totalRevenue+=v; }
-    if(group.includes("beban")) { const v=t.debit-t.credit; if(v!==0) expenses.push([a.name,v]); totalExpense+=v; }
-  });
-  incomeRows.push(...revenues,["TOTAL PENDAPATAN",totalRevenue],[],["Nama Akun Beban","Jumlah"],...expenses,["TOTAL BEBAN",totalExpense],[],[totalRevenue-totalExpense>=0?"LABA BERSIH":"RUGI BERSIH",Math.abs(totalRevenue-totalExpense)]);
-  addSheet("Laba Rugi",incomeRows,[34,22]);
-
-  // Posisi Keuangan: seluruh saldo sampai dengan tanggal akhir, termasuk laba/rugi berjalan.
-  const positionRows=[...titleRows("LAPORAN POSISI KEUANGAN"),["Kelompok","Nama Akun","Saldo"]];
-  let totalAsset=0,totalLiability=0,totalEquity=0, revenueToDate=0,expenseToDate=0;
-  const positionItems=[];
-  accounts.forEach(a=>{
-    const group=String(a.group||"").toLowerCase(), t=accountTotals(asOfJournals,a);
-    if(group.includes("aset")||group.includes("aktiva")) { const v=t.debit-t.credit; totalAsset+=v; if(v!==0) positionItems.push(["ASET",a.name,v]); }
-    else if(group.includes("liabilitas")||group.includes("kewajiban")||group.includes("utang")) { const v=t.credit-t.debit; totalLiability+=v; if(v!==0) positionItems.push(["LIABILITAS",a.name,v]); }
-    else if(group.includes("ekuitas")||group.includes("modal")) { const v=t.credit-t.debit; totalEquity+=v; if(v!==0) positionItems.push(["EKUITAS",a.name,v]); }
-    if(group.includes("pendapatan")) revenueToDate+=t.credit-t.debit;
-    if(group.includes("beban")) expenseToDate+=t.debit-t.credit;
-  });
-  const currentResult=revenueToDate-expenseToDate;
-  positionRows.push(...positionItems,["EKUITAS","Laba/Rugi Periode Berjalan",currentResult]);
-  totalEquity+=currentResult;
-  positionRows.push([], ["RINGKASAN","Jumlah"],["Total Aset",totalAsset],["Total Liabilitas",totalLiability],["Total Ekuitas",totalEquity],["Liabilitas + Ekuitas",totalLiability+totalEquity],["Selisih Aset - (Liabilitas + Ekuitas)",totalAsset-totalLiability-totalEquity]);
-  addSheet("Posisi Keuangan",positionRows,[22,34,22]);
-
-  const coaRows=[...titleRows("DAFTAR AKUN (COA)"),["Kode Akun","Nama Akun","Kelompok","Saldo Normal"],...accounts.map(a=>[a.code,a.name,a.group,a.normal])];
-  addSheet("Daftar Akun",coaRows,[16,30,22,18]);
-
-  const journalRows=[...titleRows("JURNAL UMUM"),["Tanggal","Referensi","Keterangan","Kode Akun","Nama Akun","Debit","Kredit"]];
-  periodJournals.slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))).forEach(j=>(j.lines||[]).forEach(line=>journalRows.push([j.date,j.ref||"",j.desc||"",line.code||"",line.name||"",fmt(line.debit),fmt(line.credit)])));
-  addSheet("Jurnal Umum",journalRows,[14,18,32,15,26,18,18]);
-
-  XLSX.writeFile(wb, "SiklusKu-Laporan-" + startDate + "-sampai-" + endDate + ".xlsx");
-  status.textContent = "File Excel berhasil dibuat untuk periode " + startDate + " sampai " + endDate + ". Periksa folder Unduhan.";
-  status.className = "message success";
-}
-document.getElementById("exportReportsExcel").addEventListener("click", exportReportsExcel);
-const reportToday = localDate();
-const reportMonthStart = reportToday.slice(0,8) + "01";
-document.getElementById("reportStartDate").value = reportMonthStart;
-document.getElementById("reportEndDate").value = reportToday;
-
-function renderLedgerOptions() {
-  const select = document.getElementById("ledgerAccount");
-  const previous = select.value;
-
-  select.replaceChildren();
-
-  accounts.forEach(account => {
-    const option = document.createElement("option");
-    option.value = account.id;
-    option.textContent = account.code + " - " + account.name;
-    select.appendChild(option);
-  });
-
-  if (accounts.some(a => a.id === previous)) {
-    select.value = previous;
-  }
-
-  renderLedger();
-}
-
-function renderLedger() {
-  const select = document.getElementById("ledgerAccount");
-  const rows = document.getElementById("ledgerRows");
-  const empty = document.getElementById("ledgerEmpty");
-
-  if (!select || !rows || !empty) return;
-
-  rows.replaceChildren();
-
-  const account = accounts.find(a => a.id === select.value);
-
-  if (!account) {
-    empty.textContent = "Belum ada akun untuk ditampilkan.";
-    empty.style.display = "block";
-    return;
-  }
-
-  let saldo = 0;
-  let count = 0;
-
-  const entries = [];
-
-  journals.forEach(journal => {
-    journal.lines.forEach(line => {
-      if (line.accountId === account.id) {
-        entries.push({ journal, line });
-      }
-    });
-  });
-
-  entries.sort((a, b) =>
-    a.journal.date.localeCompare(b.journal.date)
-  );
-
-  entries.forEach(({ journal, line }) => {
-    saldo += account.normal === "Debit"
-      ? line.debit - line.credit
-      : line.credit - line.debit;
-
-    const tr = document.createElement("tr");
-
-    const values = [
-      journal.date,
-      journal.ref || "-",
-      journal.desc,
-      rupiah(line.debit),
-      rupiah(line.credit),
-      (saldo < 0 ? "-" : "") + rupiah(Math.abs(saldo))
-    ];
-
-    values.forEach((value, index) => {
-      const td = document.createElement("td");
-      td.textContent = value;
-
-      if (index >= 3) td.className = "num";
-
-      tr.appendChild(td);
-    });
-
-    rows.appendChild(tr);
-    count++;
-  });
-
-  empty.textContent = count
-    ? "Saldo dihitung berdasarkan saldo normal akun."
-    : "Belum ada transaksi untuk akun ini.";
-
-  empty.style.display = "block";
-}
-
-document.getElementById("ledgerAccount")
-  .addEventListener("change", renderLedger);
-
-
-function renderTrialBalance() {
-  const rows = document.getElementById("trialBalanceRows");
-  if (!rows) return;
-
-  let totalDebit = 0;
-  let totalCredit = 0;
-
-  rows.innerHTML = "";
-
-  accounts.forEach(account => {
-    let debit = 0;
-    let credit = 0;
-
-    journals.forEach(journal => {
-      journal.lines.forEach(line => {
-        if (String(line.accountId) === String(account.id)) {
-          debit += Number(line.debit) || 0;
-          credit += Number(line.credit) || 0;
-        }
-      });
-    });
-
-    const saldo = debit - credit;
-    const saldoDebit = Math.max(saldo, 0);
-    const saldoCredit = Math.max(-saldo, 0);
-
-    totalDebit += saldoDebit;
-    totalCredit += saldoCredit;
-
-    rows.innerHTML += `
-      <tr>
-        <td>${account.code}</td>
-        <td>${account.name}</td>
-        <td>${saldoDebit ? rupiah(saldoDebit) : "—"}</td>
-        <td>${saldoCredit ? rupiah(saldoCredit) : "—"}</td>
-      </tr>
-    `;
-  });
-
-  document.getElementById("trialBalanceDebit").textContent =
-    rupiah(totalDebit);
-
-  document.getElementById("trialBalanceCredit").textContent =
-    rupiah(totalCredit);
-
-  document.getElementById("trialBalanceStatus").textContent =
-    totalDebit === totalCredit
-      ? "Total debit dan kredit seimbang."
-      : "Perhatian: total debit dan kredit belum seimbang.";
-}
-
-
-function renderIncomeStatement() {
-  const revenueRows = document.getElementById("incomeRevenueRows");
-  const expenseRows = document.getElementById("incomeExpenseRows");
-
-  if (!revenueRows || !expenseRows) return;
-
-  let totalRevenue = 0;
-  let totalExpense = 0;
-
-  revenueRows.innerHTML = "";
-  expenseRows.innerHTML = "";
-
-  accounts.forEach(account => {
-    const group = String(account.group || "").toLowerCase();
-
-    let debit = 0;
-    let credit = 0;
-
-    journals.forEach(journal => {
-      journal.lines.forEach(line => {
-        if (String(line.accountId) === String(account.id)) {
-          debit += Number(line.debit) || 0;
-          credit += Number(line.credit) || 0;
-        }
-      });
-    });
-
-    if (group.includes("pendapatan")) {
-      const balance = credit - debit;
-
-      if (balance !== 0) {
-        revenueRows.innerHTML += `
-          <tr>
-            <td>${account.name}</td>
-            <td>${rupiah(balance)}</td>
-          </tr>
-        `;
-      }
-
-      totalRevenue += balance;
-    }
-
-    if (group.includes("beban")) {
-      const balance = debit - credit;
-
-      if (balance !== 0) {
-        expenseRows.innerHTML += `
-          <tr>
-            <td>${account.name}</td>
-            <td>${rupiah(balance)}</td>
-          </tr>
-        `;
-      }
-
-      totalExpense += balance;
-    }
-  });
-
-  const netResult = totalRevenue - totalExpense;
-
-  document.getElementById("incomeRevenueTotal").textContent =
-    rupiah(totalRevenue);
-
-  document.getElementById("incomeExpenseTotal").textContent =
-    rupiah(totalExpense);
-
-  document.getElementById("incomeSummaryRevenue").textContent =
-    rupiah(totalRevenue);
-
-  document.getElementById("incomeSummaryExpense").textContent =
-    rupiah(totalExpense);
-
-  document.getElementById("incomeResultLabel").textContent =
-    netResult >= 0 ? "Laba Bersih" : "Rugi Bersih";
-
-  document.getElementById("incomeNetResult").textContent =
-    rupiah(Math.abs(netResult));
-}
-
-
-function renderBalanceSheet() {
-  const assetRows = document.getElementById("bsAssetRows");
-  const liabilityRows = document.getElementById("bsLiabilityRows");
-  const equityRows = document.getElementById("bsEquityRows");
-
-  if (!assetRows || !liabilityRows || !equityRows) return;
-
-  let totalAsset = 0;
-  let totalLiability = 0;
-  let totalEquity = 0;
-
-  assetRows.innerHTML = "";
-  liabilityRows.innerHTML = "";
-  equityRows.innerHTML = "";
-
-  accounts.forEach(account => {
-    const group = String(account.group || "").toLowerCase();
-
-    let debit = 0;
-    let credit = 0;
-
-    journals.forEach(journal => {
-      journal.lines.forEach(line => {
-        if (String(line.accountId) === String(account.id)) {
-          debit += Number(line.debit) || 0;
-          credit += Number(line.credit) || 0;
-        }
-      });
-    });
-
-    const isAsset = group.includes("aset") ||
-                    group.includes("aktiva");
-
-    const isLiability = group.includes("liabilitas") ||
-                        group.includes("kewajiban") ||
-                        group.includes("utang");
-
-    const isEquity = group.includes("ekuitas") ||
-                     group.includes("modal");
-
-    let balance = 0;
-    let targetRows = null;
-
-    if (isAsset) {
-      balance = debit - credit;
-      targetRows = assetRows;
-      totalAsset += balance;
-    } else if (isLiability) {
-      balance = credit - debit;
-      targetRows = liabilityRows;
-      totalLiability += balance;
-    } else if (isEquity) {
-      balance = credit - debit;
-      targetRows = equityRows;
-      totalEquity += balance;
-    }
-
-    if (targetRows && balance !== 0) {
-      targetRows.innerHTML += `
-        <tr>
-          <td>${account.name}</td>
-          <td>${rupiah(balance)}</td>
-        </tr>
-      `;
-    }
-  });
-
-  // Tambahkan laba/rugi periode berjalan ke ekuitas.
-  let revenue = 0;
-  let expense = 0;
-
-  accounts.forEach(account => {
-    const group = String(account.group || "").toLowerCase();
-    let debit = 0;
-    let credit = 0;
-
-    journals.forEach(journal => {
-      journal.lines.forEach(line => {
-        if (String(line.accountId) === String(account.id)) {
-          debit += Number(line.debit) || 0;
-          credit += Number(line.credit) || 0;
-        }
-      });
-    });
-
-    if (group.includes("pendapatan")) {
-      revenue += credit - debit;
-    }
-
-    if (group.includes("beban")) {
-      expense += debit - credit;
-    }
-  });
-
-  const netIncome = revenue - expense;
-  totalEquity += netIncome;
-
-  if (netIncome !== 0) {
-    equityRows.innerHTML += `
-      <tr>
-        <td>Laba/Rugi Periode Berjalan</td>
-        <td>${rupiah(netIncome)}</td>
-      </tr>
-    `;
-  }
-
-  const liabilityEquity = totalLiability + totalEquity;
-
-  document.getElementById("bsAssetTotal").textContent =
-    rupiah(totalAsset);
-  document.getElementById("bsLiabilityTotal").textContent =
-    rupiah(totalLiability);
-  document.getElementById("bsEquityTotal").textContent =
-    rupiah(totalEquity);
-
-  document.getElementById("bsSummaryAsset").textContent =
-    rupiah(totalAsset);
-  document.getElementById("bsSummaryLiability").textContent =
-    rupiah(totalLiability);
-  document.getElementById("bsSummaryEquity").textContent =
-    rupiah(totalEquity);
-  document.getElementById("bsLiabilityEquity").textContent =
-    rupiah(liabilityEquity);
-
-  const difference = totalAsset - liabilityEquity;
-
-  document.getElementById("bsStatus").textContent =
-    Math.abs(difference) < 0.01
-      ? "Seimbang"
-      : "Selisih: " + rupiah(difference);
-}
-
+let ACCOUNT_KEY = "siklusku_accounts_v1";  
+let JOURNAL_KEY = "siklusku_journals_v1";  
   
-addJournalLine();
-addJournalLine();
-updateTotals();
-
+const defaults = [];  
   
-
-// Backup & pemulihan data lokal
-let pendingBackupImport = null;
-
-function updateBackupSummary() {
-  const box = document.getElementById("backupSummary");
-  if (box) box.textContent = "Data perangkat ini: " + accounts.length +
-    " akun dan " + journals.length + " transaksi jurnal.";
-}
-
-function downloadJson(filename, data) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
-document.getElementById("exportBackup").addEventListener("click", () => {
-  const backup = {
-    app: "SiklusKu",
-    formatVersion: 1,
-    exportedAt: new Date().toISOString(),
-    source: "local-device",
-    accounts,
-    journals
-  };
-  downloadJson("siklusku-backup-" + localDate() + ".json", backup);
-  message("backupMessage", "Backup berhasil disiapkan. Pastikan file JSON masuk ke folder Unduhan.");
-});
-
-document.getElementById("backupFile").addEventListener("change", async event => {
-  pendingBackupImport = null;
-  const restoreButton = document.getElementById("restoreBackup");
-  const preview = document.getElementById("restorePreview");
-  restoreButton.disabled = true;
-  const file = event.target.files && event.target.files[0];
-  if (!file) {
-    preview.textContent = "Belum ada file dipilih.";
-    return;
-  }
-  try {
-    const parsed = JSON.parse(await file.text());
-    if (!parsed || parsed.app !== "SiklusKu" || parsed.formatVersion !== 1 ||
-        !Array.isArray(parsed.accounts) || !Array.isArray(parsed.journals)) {
-      throw new Error("Format file tidak dikenali sebagai backup SiklusKu.");
-    }
-    const accountIds = new Set();
-    const accountCodes = new Set();
-    for (const a of parsed.accounts) {
-      if (!a || a.id == null || !String(a.code || "").trim() ||
-          !String(a.name || "").trim() || !String(a.group || "").trim() ||
-          !["Debit","Kredit"].includes(a.normal)) {
-        throw new Error("Ada data akun yang tidak lengkap.");
-      }
-      if (accountIds.has(String(a.id))) throw new Error("Ada ID akun duplikat dalam file.");
-      if (accountCodes.has(String(a.code).toLowerCase())) throw new Error("Ada kode akun duplikat dalam file.");
-      accountIds.add(String(a.id));
-      accountCodes.add(String(a.code).toLowerCase());
-    }
-    for (const j of parsed.journals) {
-      if (!j || j.id == null || !Array.isArray(j.lines) || !j.date || !j.desc) {
-        throw new Error("Ada data jurnal yang tidak lengkap.");
-      }
-      for (const line of j.lines) {
-        if (!line || !accountIds.has(String(line.accountId)) ||
-            !Number.isFinite(Number(line.debit)) || !Number.isFinite(Number(line.credit))) {
-          throw new Error("Ada baris jurnal yang tidak cocok dengan akun di file backup.");
-        }
-      }
-    }
-    pendingBackupImport = parsed;
-    preview.textContent = "File valid: " + parsed.accounts.length + " akun dan " +
-      parsed.journals.length + " transaksi jurnal. Waktu ekspor: " +
-      (parsed.exportedAt || "tidak tercantum") + ". Memulihkan akan mengganti data perangkat ini.";
-    restoreButton.disabled = false;
-  } catch (error) {
-    preview.textContent = "File tidak dapat digunakan: " + error.message;
-  }
-});
-
-document.getElementById("restoreBackup").addEventListener("click", () => {
-  if (!pendingBackupImport) return;
-  const ok = confirm("PERINGATAN: tindakan ini akan MENGGANTI seluruh COA dan jurnal pada perangkat ini dengan data dari file backup. Sudah ekspor backup perangkat ini terlebih dahulu dan yakin ingin lanjut?");
-  if (!ok) return;
-
-  const oldAccounts = accounts;
-  const oldJournals = journals;
-  const nextAccounts = pendingBackupImport.accounts;
-  const nextJournals = pendingBackupImport.journals;
-
-  if (!saveData(ACCOUNT_KEY, nextAccounts)) return;
-  if (!saveData(JOURNAL_KEY, nextJournals)) {
-    saveData(ACCOUNT_KEY, oldAccounts);
-    saveData(JOURNAL_KEY, oldJournals);
-    return;
-  }
-
-  accounts = nextAccounts;
-  journals = nextJournals;
-  renderAccounts();
-  renderJournals();
-  renderLedgerOptions();
-  renderTrialBalance();
-  renderIncomeStatement();
-  renderBalanceSheet();
-  updateDashboardSummary();
-  updateBackupSummary();
-  message("backupMessage", "Pemulihan selesai. COA dan jurnal perangkat ini sudah diganti sesuai file backup.");
-  document.getElementById("backupFile").value = "";
-  document.getElementById("restorePreview").textContent = "Pemulihan selesai.";
-  document.getElementById("restoreBackup").disabled = true;
-  pendingBackupImport = null;
-});
-
-updateBackupSummary();
-
-function updateDashboardSummary() {
-  const net = [...document.querySelectorAll("#incomeNetResult")][0];
-  const valueText = net ? net.textContent : "Rp0";
-  const label = document.getElementById("incomeResultLabel");
-  const out = document.getElementById("dashboardNetProfit");
-  const outLabel = document.getElementById("dashboardProfitLabel");
-  if (out) out.textContent = valueText;
-  if (outLabel) outLabel.textContent = label ? "Balance " + label.textContent : "Balance Laba Bersih";
-  const period = document.getElementById("dashboardPeriod");
-  if (period) period.textContent = "DIPERBARUI " + new Date().toLocaleDateString("id-ID", {day:"2-digit", month:"short", year:"numeric"}).toUpperCase();
-}
-
-function renderDashboardMonthlySummary() {
-  const host = document.getElementById("dashMonthlySummary");
-  if (!host || !Array.isArray(journals)) return;
-  const months = new Map();
-  journals.forEach(j => {
-    const date = String(j.date || "");
-    if (!/^\d{4}-\d{2}/.test(date)) return;
-    const key = date.slice(0,7);
-    const amount = Number(j.totalDebit || j.total || 0);
-    months.set(key, (months.get(key) || 0) + (Number.isFinite(amount) ? amount : 0));
-  });
-  const entries = [...months.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);
-  if (!entries.length) {
-    host.innerHTML = '<p class="muted">Belum ada jurnal untuk diringkas. Ringkasan akan muncul setelah transaksi disimpan.</p>';
-    return;
-  }
-  const max = Math.max(...entries.map(x=>x[1]),1);
-  host.innerHTML = entries.map(([key,value]) => {
-    const label = new Date(key + "-02T00:00:00").toLocaleDateString("id-ID",{month:"short",year:"2-digit"});
-    const width = Math.max(2, value/max*100);
-    return `<div class="dash-month-row"><span class="dash-month-label">${label}</span><div class="dash-month-track"><div class="dash-month-fill" style="width:${width}%"></div></div><span class="dash-month-value">${formatRupiah(value)}</span></div>`;
-  }).join("");
-}
-const mobileMenuToggle = document.getElementById("mobileMenuToggle");
-const mainNavigation = document.getElementById("mainNavigation");
-mobileMenuToggle?.addEventListener("click", () => {
-  const isOpen = mainNavigation?.classList.toggle("menu-open") || false;
-  mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
-  mobileMenuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
-});
-mainNavigation?.querySelectorAll("button[data-page]").forEach(button => button.addEventListener("click", () => {
-  mainNavigation.classList.remove("menu-open");
-  mobileMenuToggle?.setAttribute("aria-expanded", "false");
-  mobileMenuToggle?.setAttribute("aria-label", "Buka menu navigasi");
-}));
-document.querySelectorAll("[data-dash-page]").forEach(button => button.addEventListener("click", () => {
-  const target = button.getAttribute("data-dash-page");
-  const navButton = document.querySelector('nav button[data-page="' + target + '"]');
-  if (navButton) navButton.click();
-}));
-const dashDate = document.getElementById("dashDate");
-if (dashDate) dashDate.value = localDate();
-
-function renderAllData() {
-  renderAccounts();
-  renderJournals();
-  renderLedgerOptions();
-  renderTrialBalance();
-  renderIncomeStatement();
-  renderBalanceSheet();
-  updateBackupSummary();
-  updateTotals();
-  // Isi ulang dropdown setelah data COA dari cloud selesai dimuat.
-  refreshAccountOptions();
-  refreshCycleAccountOptions();
-  renderCycles();
-  updateDashboardJournalTools();
-  renderDashboardMonthlySummary();
-  renderDashboardCharts();
-  updateDashboardSummary();
-}
-const dashDateInput = document.getElementById("dashDate");
-if (dashDateInput && !dashDateInput.value) dashDateInput.value = new Date().toISOString().slice(0,10);
-// Form transaksi cepat pada dashboard terhubung ke form Jurnal Umum yang tervalidasi.
-function updateDashboardJournalTools() {
-  // Isi dropdown dashboard langsung dari COA, tidak bergantung pada
-  // dropdown jurnal yang mungkin dibuat sebelum data cloud selesai dimuat.
-  fillAccountSelect(document.getElementById("dashDebitAccount"));
-  fillAccountSelect(document.getElementById("dashCreditAccount"));
-  const body = document.getElementById("dashRecentJournals");
-  if (body && Array.isArray(journals)) {
-    const recent = [...journals].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
-    body.innerHTML = recent.length ? recent.map(j => `<tr><td>${j.date || "—"}</td><td>${escapeHtml(j.description || j.desc || "—")}</td><td>${formatRupiah(j.totalDebit || j.total || 0)}</td></tr>`).join("") : '<tr><td colspan="3">Belum ada jurnal tersimpan.</td></tr>';
-  }
-}
-document.getElementById("dashQuickJournalForm")?.addEventListener("submit", e => {
-  e.preventDefault();
-  const date = document.getElementById("dashDate").value;
-  const desc = document.getElementById("dashDesc").value.trim();
-  const amount = Number(document.getElementById("dashAmount").value);
-  const debitId = document.getElementById("dashDebitAccount").value;
-  const creditId = document.getElementById("dashCreditAccount").value;
-  if (!date || !desc || !amount || amount <= 0 || !debitId || !creditId || debitId === creditId) {
-    alert("Lengkapi transaksi dan pilih dua akun yang berbeda dengan nominal lebih dari nol."); return;
-  }
-  document.querySelector('nav button[data-page="journal"]')?.click();
-  document.getElementById("jDate").value = date;
-  document.getElementById("jDesc").value = desc;
-  const lines = document.getElementById("journalLines");
-  lines.replaceChildren();
-  addJournalLine(); addJournalLine();
-  const rows = [...lines.querySelectorAll(".line")];
-  rows[0].querySelector(".account-select").value = debitId;
-  rows[0].querySelector(".debit-input").value = String(amount);
-  rows[1].querySelector(".account-select").value = creditId;
-  rows[1].querySelector(".credit-input").value = String(amount);
-  updateTotals();
-  document.getElementById("journalForm").scrollIntoView({behavior:"smooth", block:"start"});
-  const msg = document.getElementById("balanceStatus");
-  if (msg) msg.textContent = "Transaksi dari dashboard sudah diisikan. Periksa lalu klik Simpan Jurnal.";
-});
-document.getElementById("dashOpenJournal")?.addEventListener("click", () => document.querySelector('nav button[data-page="journal"]')?.click());
-
-// Pasang listener auth sebelum memuat data agar sesi tidak terlewat saat halaman dibuka ulang.
-let authInitializationDone = false;
-let intentionalSignOut = false;
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  // Jangan mengubah tampilan pada INITIAL_SESSION; initializeAuth yang mengatur bootstrap.
-  if (event === "SIGNED_IN" && session && session.user) {
-    // Biarkan satu bootstrap per user; panggilan sign-in dan listener tidak boleh balapan.
-    queueMicrotask(() => {
-      if (!currentUser || currentUser.id !== session.user.id || !activationPromise) {
-        activateCloud(session.user).catch(err => {
-          setCloudStatus("Gagal memuat data cloud: " + (err.message || "kesalahan"), true);
-        });
-      }
-    });
-  } else if (event === "SIGNED_OUT") {
-    currentUser = null;
-    clearTimeout(cloudSyncTimer);
-    if (cloudChannel) {
-      supabaseClient.removeChannel(cloudChannel);
-      cloudChannel = null;
-    }
-    document.body.classList.remove("authenticated");
-    document.getElementById("authWrap").style.display = "block";
-    if (intentionalSignOut) {
-      setCloudStatus("Kamu sudah keluar dari SiklusKu Cloud.");
-      intentionalSignOut = false;
-    }
-  }
-});
-
-(async function initializeAuth() {
-  const { data, error } = await supabaseClient.auth.getSession();
-  if (error) {
-    authMessage("Tidak dapat memeriksa sesi: " + error.message, true);
-    return;
-  }
-  if (data.session && data.session.user) {
-    try {
-      await activateCloud(data.session.user);
-      authInitializationDone = true;
-    } catch (err) {
-      // Kegagalan memuat cloud tidak sama dengan logout; pertahankan sesi dan tampilkan status.
-      setCloudStatus("Sesi masih aktif, tetapi data cloud gagal dimuat: " + (err.message || "kesalahan"), true);
-    }
-  } else {
-    currentUser = null;
-    document.body.classList.remove("authenticated");
-    document.getElementById("authWrap").style.display = "block";
-  }
-})();
-
-// ==========================================
-// DASHBOARD ANALYTICS - SIKLUSKU
-// Sumber data: COA dan Jurnal Umum
-// ==========================================
-
-let cashflowChartInstance = null;
-let expenseChartInstance = null;
-let npmChartInstance = null;
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-// Periode dua mingguan dengan titik awal Senin.
-// 5 Januari 1970 merupakan hari Senin.
-const BIWEEKLY_ANCHOR = Date.UTC(1970, 0, 5);
-
-function parseJournalDate(date) {
-  const parts = String(date || "").split("-").map(Number);
-  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
-    return NaN;
-  }
-  return Date.UTC(parts[0], parts[1] - 1, parts[2]);
-}
-
-function getBiweeklyStart(timestamp) {
-  const periodIndex = Math.floor(
-    (timestamp - BIWEEKLY_ANCHOR) / (14 * DAY_MS)
-  );
-
-  return BIWEEKLY_ANCHOR + periodIndex * 14 * DAY_MS;
-}
-
-function formatPeriod(start) {
-  const end = start + 13 * DAY_MS;
-  const a = new Date(start);
-  const b = new Date(end);
-
-  const fmt = d => d.toLocaleDateString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    timeZone: "UTC"
-  });
-
-  return fmt(a) + " - " + fmt(b);
-}
-
-function getAnalyticsData() {
-  const accountMap = new Map(
-    accounts.map(a => [String(a.id), a])
-  );
-
-  const periods = new Map();
-
-  const validJournals = journals.filter(j => {
-    const isClosing = j.closing ||
-      String(j.ref || "").startsWith("PENUTUP-");
-
-    return !isClosing && Number.isFinite(
-      parseJournalDate(j.date)
-    );
-  });
-
-  validJournals.forEach(journal => {
-    const timestamp = parseJournalDate(journal.date);
-    const periodStart = getBiweeklyStart(timestamp);
-
-    const key = String(periodStart);
-
-    if (!periods.has(key)) {
-      periods.set(key, {
-        start: periodStart,
-        revenue: 0,
-        expense: 0,
-        categories: {}
-      });
-    }
-
-    const period = periods.get(key);
-
-    (journal.lines || []).forEach(line => {
-      const account = accountMap.get(String(line.accountId));
-
-      if (!account) return;
-
-      const debit = Number(line.debit) || 0;
-      const credit = Number(line.credit) || 0;
-      const group = String(account.group || "").toLowerCase();
-
-      if (group.includes("pendapatan")) {
-        period.revenue += credit - debit;
-      }
-
-      if (group.includes("beban")) {
-        const amount = debit - credit;
-
-        period.expense += amount;
-
-        if (amount > 0) {
-          period.categories[account.name] =
-            (period.categories[account.name] || 0) + amount;
-        }
-      }
-    });
-  });
-
-  return [...periods.values()]
-    .sort((a, b) => a.start - b.start);
-}
-
-function renderDashboardCharts() {
-  const cashCanvas = document.getElementById("cashflowChart");
-  const expenseCanvas = document.getElementById("expenseChart");
-  const npmCanvas = document.getElementById("npmChart");
-
-  if (!cashCanvas || !expenseCanvas || !npmCanvas) return;
-  if (typeof Chart === "undefined") return;
-
-  const periods = getAnalyticsData();
-
-  // Ambil enam periode terakhir.
-  const latest = periods.slice(-6);
-
-  const labels = latest.map(p => formatPeriod(p.start));
-
-  // 1. ARUS KAS / PENDAPATAN DAN BEBAN
-  if (cashflowChartInstance) cashflowChartInstance.destroy();
-
-  cashflowChartInstance = new Chart(cashCanvas, {
-    type: "bar",
-    data: {
-      labels,
-      datasets: [
-        {
-          label: "Pendapatan",
-          data: latest.map(p => Math.max(0, p.revenue)),
-          backgroundColor: "#397b67",
-          borderRadius: 6
-        },
-        {
-          label: "Beban",
-          data: latest.map(p => Math.max(0, p.expense)),
-          backgroundColor: "#e6a36f",
-          borderRadius: 6
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "bottom" },
-        tooltip: {
-          callbacks: {
-            label: context =>
-              context.dataset.label + ": " +
-              rupiah(context.raw)
-          }
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            callback: value =>
-              "Rp" + Number(value).toLocaleString("id-ID")
-          }
-        }
-      }
-    }
-  });
-
-  // Periode berjalan: dua minggu yang mencakup hari ini.
-  const currentStart = getBiweeklyStart(
-    parseJournalDate(localDate())
-  );
-
-  const currentPeriod = periods.find(
-    p => p.start === currentStart
-  );
-
-  // 2. PENGELUARAN PER KATEGORI
-  const categories = currentPeriod
-    ? Object.entries(currentPeriod.categories)
-        .filter(([, amount]) => amount > 0)
-        .sort((a, b) => b[1] - a[1])
-    : [];
-
-  if (expenseChartInstance) expenseChartInstance.destroy();
-
-  expenseChartInstance = new Chart(expenseCanvas, {
-    type: "doughnut",
-    data: {
-      labels: categories.map(x => x[0]),
-      datasets: [{
-        data: categories.map(x => x[1]),
-        backgroundColor: [
-          "#397b67",
-          "#e6a36f",
-          "#7399bc",
-          "#b4a0cf",
-          "#d47c7c",
-          "#91b8a5",
-          "#d5c27c"
-        ],
-        borderWidth: 2,
-        borderColor: "#ffffff"
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "bottom" },
-        tooltip: {
-          callbacks: {
-            label: context =>
-              context.label + ": " + rupiah(context.raw)
-          }
-        }
-      }
-    }
-  });
-
-  const expensePeriodLabel =
-    document.getElementById("expenseChartPeriod");
-
-  if (expensePeriodLabel) {
-    expensePeriodLabel.textContent = currentPeriod
-      ? "Periode " + formatPeriod(currentStart)
-      : "Belum ada pengeluaran pada periode berjalan.";
-  }
-
-  // 3. NET PROFIT MARGIN
-  const npmValues = latest.map(p => {
-    if (p.revenue <= 0) return 0;
-
-    return (
-      (p.revenue - p.expense) / p.revenue
-    ) * 100;
-  });
-
-  if (npmChartInstance) npmChartInstance.destroy();
-
-  npmChartInstance = new Chart(npmCanvas, {
-    type: "line",
-    data: {
-      labels,
-      datasets: [{
-        label: "NPM",
-        data: npmValues,
-        borderColor: "#397b67",
-        backgroundColor: "rgba(57,123,103,0.12)",
-        fill: true,
-        tension: 0.3,
-        pointRadius: 4
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "bottom" },
-        tooltip: {
-          callbacks: {
-            label: context =>
-              "NPM: " + context.raw.toFixed(2) + "%"
-          }
-        }
-      },
-      scales: {
-        y: {
-          ticks: {
-            callback: value => value + "%"
-          }
-        }
-      }
-    }
-  });
-}
-
-</script>
-</body>
-</html>
+function loadData(key, fallback) {  
+  try {  
+    const value = localStorage.getItem(key);  
+    if (value !== null) {  
+      const parsed = JSON.parse(value);  
+      if (Array.isArray(parsed)) return parsed;  
+    }  
+  } catch (e) {  
+    console.error("Gagal membaca data", e);  
+  }  
+  return fallback.map(x => ({...x}));  
+}  
+  
+let accounts = loadData(ACCOUNT_KEY, defaults);  
+let journals = loadData(JOURNAL_KEY, []);  
+  
+function saveData(key, data) {  
+  try {  
+    localStorage.setItem(key, JSON.stringify(data));  
+    if (key === ACCOUNT_KEY || key === JOURNAL_KEY) scheduleCloudSync();  
+    return true;  
+  } catch (e) {  
+    alert("Data gagal disimpan. Periksa penyimpanan browser.");  
+    return false;  
+  }  
+}  
+  
+function rupiah(value) {  
+  return new Intl.NumberFormat("id-ID", {  
+    style:"currency", currency:"IDR", maximumFractionDigits:0  
+  }).format(value);  
+}  
+  
+// Helpers used by the Dashboard recent-journal list.  
+function formatRupiah(value) {  
+  return rupiah(Number(value) || 0);  
+}  
+function escapeHtml(value) {  
+  return String(value ?? "").replace(/[&<>"']/g, character => ({  
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"  
+  }[character]));  
+}  
+  
+function localDate() {  
+  const now = new Date();  
+  const offset = now.getTimezoneOffset();  
+  return new Date(now.getTime() - offset * 60000)  
+    .toISOString().slice(0,10);  
+}  
+  
+function message(id, text, error=false) {  
+  const box = document.getElementById(id);  
+  box.className = "message " + (error ? "error" : "success");  
+  box.textContent = text;  
+}  
+  
+document.querySelectorAll("nav button").forEach(button => {  
+  button.addEventListener("click", () => {  
+    document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));  
+    document.getElementById(button.dataset.page).classList.remove("hidden");  
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));  
+    button.classList.add("active");  
+  });  
+});  
+  
+function renderAccounts() {  
+  const rows = document.getElementById("accountRows");  
+  rows.replaceChildren();  
+  
+  accounts.forEach(a => {  
+    const tr = document.createElement("tr");  
+    [a.code,a.name,a.group,a.normal].forEach(value => {  
+      const td = document.createElement("td");  
+      td.textContent = value;  
+      tr.appendChild(td);  
+    });  
+  
+    const td = document.createElement("td");  
+    const btn = document.createElement("button");  
+    btn.className = "danger";  
+    btn.textContent = "Hapus";  
+    btn.addEventListener("click", () => {  
+      if (journals.some(j => j.lines.some(line => line.accountId === a.id))) {  
+        message("accountMessage", "Akun sudah digunakan dalam jurnal. Akun tidak dapat dihapus.", true);  
+        return;  
+      }  
+      if (!confirm("Hapus akun " + a.name + "?")) return;  
+      const old = accounts;  
+      accounts = accounts.filter(x => x.id !== a.id);  
+      if (saveData(ACCOUNT_KEY, accounts)) {  
+        renderAccounts();  
+        message("accountMessage", "Akun berhasil dihapus.");  
+      } else accounts = old;  
+    });  
+    td.appendChild(btn);  
+    tr.appendChild(td);  
+    rows.appendChild(tr);  
+  });  
+  
+  if (document.getElementById("ledgerAccount")) {   renderLedgerOptions(); }  
+}  
+  
+document.getElementById("group").addEventListener("change", () => {  
+  const normalByGroup = {  
+    Aset:"Debit", Liabilitas:"Kredit", Ekuitas:"Kredit",  
+    Pendapatan:"Kredit", Beban:"Debit"  
+  };  
+  document.getElementById("normal").value =  
+    normalByGroup[document.getElementById("group").value];  
+});  
+  
+document.getElementById("accountForm").addEventListener("submit", e => {  
+  e.preventDefault();  
+  const code = document.getElementById("code").value.trim();  
+  const name = document.getElementById("name").value.trim();  
+  const group = document.getElementById("group").value;  
+  const normal = document.getElementById("normal").value;  
+  const expected = {  
+    Aset:"Debit", Liabilitas:"Kredit", Ekuitas:"Kredit",  
+    Pendapatan:"Kredit", Beban:"Debit"  
+  };  
+  
+  if (accounts.some(a => a.code.toLowerCase() === code.toLowerCase())) {  
+    message("accountMessage", "Kode akun sudah digunakan.", true);  
+    return;  
+  }  
+  if (normal !== expected[group]) {  
+    message("accountMessage", "Saldo normal tidak sesuai kelompok akun.", true);  
+    return;  
+  }  
+  
+  const old = accounts;  
+  accounts = [...accounts, {  
+    id:"acc-" + Date.now() + "-" + Math.random().toString(16).slice(2),  
+    code,name,group,normal  
+  }];  
+  
+  if (saveData(ACCOUNT_KEY, accounts)) {  
+    renderAccounts();  
+    e.target.reset();  
+    document.getElementById("normal").value = "Debit";  
+    message("accountMessage", "Akun berhasil disimpan.");  
+    refreshAccountOptions();  
+  } else accounts = old;  
+});  
+  
+function fillAccountSelect(select) {  
+  if (!select) return;  
+  const current = select.value;  
+  select.replaceChildren();  
+  
+  const first = document.createElement("option");  
+  first.value = "";  
+  first.textContent = "-- Pilih akun --";  
+  select.appendChild(first);  
+  
+  accounts.forEach(a => {  
+    const option = document.createElement("option");  
+    option.value = String(a.id);  
+    option.textContent = a.code + " - " + a.name;  
+    select.appendChild(option);  
+  });  
+  
+  if (accounts.some(a => String(a.id) === current)) select.value = current;  
+  else select.value = "";  
+}  
+  
+function refreshAccountOptions() {  
+  document.querySelectorAll(".account-select").forEach(fillAccountSelect);  
+  fillAccountSelect(document.getElementById("dashDebitAccount"));  
+  fillAccountSelect(document.getElementById("dashCreditAccount"));  
+}  
+  
+  
+  
+function formatAngka(input) {  
+  const angka = input.value.replace(/\D/g, "");  
+  
+  input.value = angka  
+    ? angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".")  
+    : "";  
+}  
+  
+function bacaAngka(input) {  
+  return Number(input.value.replace(/\D/g, "")) || 0;  
+}  
+  
+  
+function saveCycles() {  
+  try { localStorage.setItem(CYCLE_KEY, JSON.stringify(cycles)); renderCycles(); return true; }  
+  catch (e) { message("cycleMessage", "Siklus gagal disimpan di browser.", true); return false; }  
+}  
+function refreshCycleAccountOptions() {  
+  ["cycleDebit","cycleCredit"].forEach(id => {  
+    const sel = document.getElementById(id); const prev = sel.value; sel.replaceChildren();  
+    const blank = document.createElement("option"); blank.value=""; blank.textContent="-- Pilih akun --"; sel.appendChild(blank);  
+    accounts.forEach(a => { const o=document.createElement("option"); o.value=a.id; o.textContent=a.code+" - "+a.name; sel.appendChild(o); });  
+    if (accounts.some(a=>a.id===prev)) sel.value=prev;  
+  });  
+}  
+function renderCycles() {  
+  const pick=document.getElementById("cyclePick"); if(!pick) return;  
+  const previous=pick.value; pick.replaceChildren();  
+  const blank=document.createElement("option"); blank.value=""; blank.textContent="-- Pilih siklus --"; pick.appendChild(blank);  
+  cycles.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;pick.appendChild(o)});  
+  if(cycles.some(c=>c.id===previous))pick.value=previous;  
+  const list=document.getElementById("cycleList"); list.replaceChildren();  
+  cycles.forEach(c=>{  
+    const row=document.createElement("div"); row.className="line";  
+    const d=document.createElement("div");  
+    const debit=accounts.find(a=>a.id===c.debitId), credit=accounts.find(a=>a.id===c.creditId);  
+    d.textContent=c.name+" · Debit: "+(debit?debit.name:"akun tidak tersedia")+" · Kredit: "+(credit?credit.name:"akun tidak tersedia");  
+    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Hapus siklus";del.style.marginTop="8px";  
+    del.addEventListener("click",()=>{if(confirm("Hapus siklus "+c.name+"?")){cycles=cycles.filter(x=>x.id!==c.id);saveCycles();}});  
+    row.append(d,del);list.appendChild(row);  
+  });  
+}  
+document.getElementById("cycleForm").addEventListener("submit",e=>{  
+  e.preventDefault();  
+  const name=document.getElementById("cycleName").value.trim();  
+  const desc=document.getElementById("cycleDesc").value.trim();  
+  const debitId=document.getElementById("cycleDebit").value, creditId=document.getElementById("cycleCredit").value;  
+  if(!debitId||!creditId||debitId===creditId){message("cycleMessage","Pilih dua akun berbeda untuk debit dan kredit.",true);return;}  
+  cycles.push({id:"cy-"+Date.now()+"-"+Math.random().toString(16).slice(2),name,desc,debitId,creditId});  
+  if(saveCycles()){e.target.reset();message("cycleMessage","Siklus berhasil disimpan.");}  
+});  
+document.getElementById("applyCycle").addEventListener("click",()=>{  
+  const c=cycles.find(x=>x.id===document.getElementById("cyclePick").value);  
+  const amount=Number(document.getElementById("cycleAmount").value);  
+  if(!c){message("cycleMessage","Pilih siklus terlebih dahulu.",true);return;}  
+  if(!Number.isFinite(amount)||amount<=0){message("cycleMessage","Masukkan nominal lebih dari nol.",true);return;}  
+  const da=accounts.find(a=>a.id===c.debitId), ca=accounts.find(a=>a.id===c.creditId);  
+  if(!da||!ca){message("cycleMessage","Akun pada siklus tidak ditemukan. Perbarui siklus ini.",true);return;}  
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="journal"));  
+  document.querySelectorAll("main section").forEach(sec=>sec.classList.add("hidden"));document.getElementById("journal").classList.remove("hidden");  
+  document.getElementById("jDesc").value=c.desc||c.name;  
+  const lines=document.getElementById("journalLines");lines.replaceChildren();addJournalLine();addJournalLine();  
+  const els=[...lines.querySelectorAll(".line")];els[0].querySelector(".account-select").value=c.debitId;els[0].querySelector(".debit-input").value=String(amount);els[1].querySelector(".account-select").value=c.creditId;els[1].querySelector(".credit-input").value=String(amount);  
+  updateTotals();message("cycleMessage","Jurnal terisi otomatis. Periksa tanggal dan keterangan, lalu simpan jurnal.");  
+});  
+  
+function addJournalLine() {  
+  const container = document.getElementById("journalLines");  
+  const line = document.createElement("div");  
+  line.className = "line";  
+  
+  const title = document.createElement("div");  
+  title.className = "line-title";  
+  const heading = document.createElement("strong");  
+  heading.textContent = "Baris akun";  
+  const remove = document.createElement("button");  
+  remove.type = "button";  
+  remove.className = "danger";  
+  remove.textContent = "Hapus baris";  
+  remove.addEventListener("click", () => {  
+    line.remove();  
+    renumberLines();  
+    updateTotals();  
+  });  
+  title.append(heading, remove);  
+  line.appendChild(title);  
+  
+  const grid = document.createElement("div");  
+  grid.className = "line-grid";  
+  
+  const accountWrap = document.createElement("div");  
+  const accountLabel = document.createElement("label");  
+  accountLabel.textContent = "Akun";  
+  const select = document.createElement("select");  
+  select.className = "account-select";  
+  select.required = true;  
+  accountLabel.appendChild(select);  
+  accountWrap.appendChild(accountLabel);  
+  
+  const debitWrap = document.createElement("div");  
+  const debitLabel = document.createElement("label");  
+  debitLabel.textContent = "Debit (ribuan Rp)";  
+  const debit = document.createElement("input");  
+  debit.type = "number";  
+  debit.inputMode = "numeric";  
+  debit.min = "0";  
+  debit.step = "1";  
+  debit.placeholder = "0";  
+  debit.className = "debit-input";  
+  debitLabel.appendChild(debit);  
+  debitWrap.appendChild(debitLabel);  
+  
+  const creditWrap = document.createElement("div");  
+  const creditLabel = document.createElement("label");  
+  creditLabel.textContent = "Kredit (ribuan Rp)";  
+  const credit = document.createElement("input");  
+  credit.type = "text"; credit.inputMode = "numeric";  
+  credit.min = "0";  
+  credit.step = "1";  
+  credit.placeholder = "0";  
+  credit.className = "credit-input";  
+  creditLabel.appendChild(credit);  
+  creditWrap.appendChild(creditLabel);  
+  
+    
+debit.addEventListener("focus", () => {  
+  debit.value = debit.value.replace(/\./g, "");  
+});  
+  
+debit.addEventListener("input", () => {  
+  if (bacaAngka(debit) > 0) credit.value = "";  
+  updateTotals();  
+});  
+  
+debit.addEventListener("blur", () => {  
+  formatAngka(debit);  
+});  
+  
+credit.addEventListener("focus", () => {  
+  credit.value = credit.value.replace(/\./g, "");  
+});  
+  
+credit.addEventListener("input", () => {  
+  if (bacaAngka(credit) > 0) debit.value = "";  
+  updateTotals();  
+});  
+  
+credit.addEventListener("blur", () => {  
+  formatAngka(credit);  
+});  
+  
+  grid.append(accountWrap, debitWrap, creditWrap);  
+  line.appendChild(grid);  
+  container.appendChild(line);  
+  refreshAccountOptions();  
+  renumberLines();  
+}  
+  
+function renumberLines() {  
+  document.querySelectorAll("#journalLines .line").forEach((line,i) => {  
+    line.querySelector("strong").textContent = "Baris akun " + (i+1);  
+  });  
+}  
+  
+function getTotals() {  
+  let debit = 0;  
+  let credit = 0;  
+  
+  document.querySelectorAll(".debit-input").forEach(input => {  
+    debit += bacaAngka(input);  
+  });  
+  
+  document.querySelectorAll(".credit-input").forEach(input => {  
+    credit += bacaAngka(input);  
+  });  
+  
+  return { debit, credit };  
+}  
+  
+function updateTotals() {  
+  const t = getTotals();  
+  document.getElementById("totalDebit").textContent = rupiah(t.debit);  
+  document.getElementById("totalCredit").textContent = rupiah(t.credit);  
+  const status = document.getElementById("balanceStatus");  
+  if (t.debit === t.credit && t.debit > 0) {  
+    status.textContent = "✓ Seimbang";  
+    status.style.color = "#166534";  
+  } else {  
+    status.textContent = "Belum seimbang";  
+    status.style.color = "#991b1b";  
+  }  
+}  
+  
+document.getElementById("addLine").addEventListener("click", addJournalLine);  
+  
+document.getElementById("journalForm").addEventListener("submit", e => {  
+  e.preventDefault();  
+  
+  const date = document.getElementById("jDate").value;  
+  const ref = document.getElementById("jRef").value.trim();  
+  const desc = document.getElementById("jDesc").value.trim();  
+  const lineElements = [...document.querySelectorAll("#journalLines .line")];  
+  const lines = [];  
+  
+  if (lineElements.length < 2) {  
+    message("journalMessage", "Jurnal harus memiliki minimal dua baris akun.", true);  
+    return;  
+  }  
+  
+  for (const element of lineElements) {  
+    const accountId = element.querySelector(".account-select").value;  
+    const debitInput = element.querySelector(".debit-input");  
+    const creditInput = element.querySelector(".credit-input");  
+    const debit = bacaAngka(debitInput);  
+const credit = bacaAngka(creditInput);  
+  
+    if (!accountId) {  
+      message("journalMessage", "Pilih akun untuk setiap baris.", true);  
+      return;  
+    }  
+    if (debit < 0 || credit < 0 || (debit > 0 && credit > 0) ||  
+        (debit === 0 && credit === 0)) {  
+      message("journalMessage", "Setiap baris harus berisi debit atau kredit positif, bukan keduanya.", true);  
+      return;  
+    }  
+  
+    const account = accounts.find(a => a.id === accountId);  
+    if (!account) {  
+      message("journalMessage", "Akun tidak ditemukan. Periksa daftar akun.", true);  
+      return;  
+    }  
+    lines.push({accountId,code:account.code,name:account.name,debit,credit});  
+  }  
+  
+  const totalDebit = lines.reduce((sum,line) => sum + line.debit, 0);  
+  const totalCredit = lines.reduce((sum,line) => sum + line.credit, 0);  
+  
+  if (totalDebit <= 0 || totalDebit !== totalCredit) {  
+    message("journalMessage", "Jurnal belum seimbang. Total debit harus sama dengan total kredit dan lebih dari nol.", true);  
+    return;  
+  }  
+  
+  const entry = {  
+    id: editingJournalId || ("j-" + Date.now() + "-" + Math.random().toString(16).slice(2)),  
+    date,ref,desc,lines,totalDebit,totalCredit  
+  };  
+  
+  const old = journals;  
+  journals = editingJournalId ? journals.map(j=>j.id===editingJournalId?entry:j) : [entry,...journals];  
+  if (saveData(JOURNAL_KEY, journals)) {  
+    editingJournalId = null;  
+    document.querySelector('#journalForm button[type="submit"]').textContent = "Simpan Jurnal";  
+    renderJournals();  
+    e.target.reset();  
+    document.getElementById("jDate").value = localDate();  
+    document.getElementById("journalLines").replaceChildren();  
+    addJournalLine();  
+    addJournalLine();  
+    updateTotals();  
+    message("journalMessage", "Jurnal berhasil disimpan.");  
+  } else journals = old;  
+});  
+  
+const todayForClosing = localDate();  
+document.getElementById("closingDate").value = todayForClosing;  
+document.getElementById("makeClosing").addEventListener("click",()=>{  
+  const date=document.getElementById("closingDate").value;  
+  if(!date){message("closingMessage","Pilih tanggal pencatatan jurnal penutup.",true);return;}  
+  const period=date.slice(0,7);  
+  const periodJournals=journals.filter(j=>String(j.date||"").slice(0,7)===period);  
+  if(periodJournals.some(j=>j.closing || String(j.ref||"").startsWith("PENUTUP-"))){  
+    message("closingMessage","Periode "+period+" sudah memiliki jurnal penutup. Hapus atau koreksi jurnal penutup yang ada sebelum membuat ulang.",true);return;  
+  }  
+  const revenue=accounts.filter(a=>a.group==="Pendapatan");  
+  const expense=accounts.filter(a=>a.group==="Beban");  
+  const totals=new Map();  
+  periodJournals.forEach(j=>(j.lines||[]).forEach(l=>{  
+    const cur=totals.get(l.accountId)||{debit:0,credit:0};cur.debit+=Number(l.debit)||0;cur.credit+=Number(l.credit)||0;totals.set(l.accountId,cur);  
+  }));  
+  const activeRevenue=revenue.map(a=>({...a,amount:Math.max(0,(totals.get(a.id)?.credit||0)-(totals.get(a.id)?.debit||0))})).filter(a=>a.amount>0);  
+  const activeExpense=expense.map(a=>({...a,amount:Math.max(0,(totals.get(a.id)?.debit||0)-(totals.get(a.id)?.credit||0))})).filter(a=>a.amount>0);  
+  if(!activeRevenue.length&&!activeExpense.length){message("closingMessage","Tidak ditemukan saldo pendapatan atau beban pada periode "+period+".",true);return;}  
+  const summary=accounts.find(a=>a.name.toLowerCase().includes("ikhtisar laba rugi"));  
+  if(!summary){message("closingMessage","Tambahkan akun bernama 'Ikhtisar Laba Rugi' terlebih dahulu agar jurnal penutup dibuat dengan benar.",true);return;}  
+  if(!confirm("Tutup periode "+period+"? Akan dibuat jurnal penutup untuk "+activeRevenue.length+" akun pendapatan dan "+activeExpense.length+" akun beban, bertanggal "+date+"."))return;  
+  const made=[];  
+  if(activeRevenue.length){  
+    const lines=activeRevenue.map(a=>({accountId:a.id,code:a.code,name:a.name,debit:a.amount,credit:0}));  
+    const total=lines.reduce((sum,l)=>sum+l.debit,0);lines.push({accountId:summary.id,code:summary.code,name:summary.name,debit:0,credit:total});  
+    made.push({id:"j-close-rev-"+Date.now(),date,ref:"PENUTUP-PENDAPATAN-"+period,desc:"Jurnal penutup pendapatan "+period,lines,totalDebit:total,totalCredit:total,closing:true,closingPeriod:period});  
+  }  
+  if(activeExpense.length){  
+    const lines=[{accountId:summary.id,code:summary.code,name:summary.name,debit:activeExpense.reduce((sum,a)=>sum+a.amount,0),credit:0},...activeExpense.map(a=>({accountId:a.id,code:a.code,name:a.name,debit:0,credit:a.amount}))];  
+    const total=lines.reduce((sum,l)=>sum+l.debit,0);made.push({id:"j-close-exp-"+Date.now()+"-2",date,ref:"PENUTUP-BEBAN-"+period,desc:"Jurnal penutup beban "+period,lines,totalDebit:total,totalCredit:total,closing:true,closingPeriod:period});  
+  }  
+  const old=journals;journals=[...made,...journals];  
+  if(saveData(JOURNAL_KEY,journals)){renderJournals();renderAllData();message("closingMessage","Berhasil menutup pendapatan dan beban periode "+period+". Periksa jurnal penutup pada riwayat jurnal.");}  
+  else journals=old;  
+});  
+  
+function renderJournals() {  
+  const rows = document.getElementById("journalRows");  
+  rows.replaceChildren();  
+  
+  journals.forEach(j => {  
+    const tr = document.createElement("tr");  
+  
+    const dateCell = document.createElement("td");  
+    dateCell.textContent = j.date + (j.ref ? "\n" + j.ref : "");  
+    dateCell.style.whiteSpace = "pre-line";  
+  
+    const descCell = document.createElement("td");  
+    descCell.textContent = j.desc;  
+  
+    const linesCell = document.createElement("td");  
+    j.lines.forEach((line,index) => {  
+      const p = document.createElement("div");  
+      p.textContent = line.code + " " + line.name + " — " +  
+        (line.debit > 0 ? "D " + rupiah(line.debit) : "K " + rupiah(line.credit));  
+      linesCell.appendChild(p);  
+    });  
+  
+    const totalCell = document.createElement("td");  
+    totalCell.className = "num";  
+    totalCell.textContent = rupiah(j.totalDebit);  
+  
+    const actionCell = document.createElement("td");  
+    const editBtn = document.createElement("button");  
+    editBtn.className = "secondary"; editBtn.textContent = "Edit"; editBtn.type = "button";  
+    editBtn.addEventListener("click", () => {  
+      editingJournalId = j.id;  
+      document.getElementById("jDate").value = j.date || localDate();  
+      document.getElementById("jRef").value = j.ref || "";  
+      document.getElementById("jDesc").value = j.desc || "";  
+      const container=document.getElementById("journalLines"); container.replaceChildren();  
+      (j.lines||[]).forEach(line=>{  
+        addJournalLine(); const el=container.lastElementChild;  
+        el.querySelector(".account-select").value=line.accountId;  
+        el.querySelector(".debit-input").value=line.debit>0?String(line.debit):"";  
+        el.querySelector(".credit-input").value=line.credit>0?String(line.credit):"";  
+      });  
+      if((j.lines||[]).length===0){addJournalLine();addJournalLine();}  
+      updateTotals(); document.querySelector('#journalForm button[type="submit"]').textContent="Simpan Perubahan";  
+      document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="journal"));  
+      document.querySelectorAll("main section").forEach(sec=>sec.classList.add("hidden"));document.getElementById("journal").classList.remove("hidden");  
+      message("journalMessage","Mode edit aktif. Simpan perubahan setelah selesai.");  
+    });  
+    const btn = document.createElement("button");  
+    btn.className = "danger";  
+    btn.textContent = "Hapus";  
+    btn.addEventListener("click", () => {  
+      if (!confirm("Hapus jurnal " + (j.ref || j.date) + "?")) return;  
+      const old = journals;  
+      journals = journals.filter(x => x.id !== j.id);  
+      if (saveData(JOURNAL_KEY, journals)) {  
+        renderJournals();  
+        message("journalMessage", "Jurnal berhasil dihapus.");  
+      } else journals = old;  
+    });  
+    actionCell.append(editBtn, btn);  
+  
+    tr.append(dateCell,descCell,linesCell,totalCell,actionCell);  
+    rows.appendChild(tr);  
+  });  
+  
+  document.getElementById("journalCount").textContent = journals.length;  
+  const sum = journals.reduce((total,j) => total + j.totalDebit,0);  
+  document.getElementById("debitSummary").textContent = rupiah(sum);  
+}  
+  
+document.getElementById("jDate").value = localDate();  
+renderAccounts();  
+renderJournals();  
+renderLedgerOptions();  
+renderTrialBalance();   
+renderIncomeStatement();  
+renderBalanceSheet();  
+updateDashboardSummary();  
+refreshCycleAccountOptions();  
+renderCycles();  
+    
+  
+function exportReportsExcel() {  
+  const status = document.getElementById("exportReportMessage");  
+  if (!window.XLSX) {  
+    status.textContent = "Fitur Excel belum termuat. Periksa koneksi internet, lalu muat ulang halaman.";  
+    status.className = "message error";  
+    return;  
+  }  
+  const startDate = document.getElementById("reportStartDate").value;  
+  const endDate = document.getElementById("reportEndDate").value;  
+  if (!startDate || !endDate) {  
+    status.textContent = "Pilih tanggal mulai dan tanggal akhir terlebih dahulu.";  
+    status.className = "message error";  
+    return;  
+  }  
+  if (startDate > endDate) {  
+    status.textContent = "Tanggal mulai tidak boleh melewati tanggal akhir.";  
+    status.className = "message error";  
+    return;  
+  }  
+  
+  // Laporan aktivitas menggunakan rentang tanggal; laporan posisi menggunakan saldo sampai tanggal akhir.  
+  const periodJournals = journals.filter(j => String(j.date || "") >= startDate && String(j.date || "") <= endDate);  
+  const asOfJournals = journals.filter(j => String(j.date || "") <= endDate);  
+  const wb = XLSX.utils.book_new();  
+  const fmt = value => Number(value) || 0;  
+  const addSheet = (name, rows, widths) => {  
+    const ws = XLSX.utils.aoa_to_sheet(rows);  
+    ws["!cols"] = widths.map(w => ({wch:w}));  
+    XLSX.utils.book_append_sheet(wb, ws, name);  
+    return ws;  
+  };  
+  const accountTotals = (source, account) => {  
+    let debit = 0, credit = 0;  
+    source.forEach(j => (j.lines || []).forEach(line => {  
+      if (String(line.accountId) === String(account.id)) {  
+        debit += fmt(line.debit);  
+        credit += fmt(line.credit);  
+      }  
+    }));  
+    return {debit, credit};  
+  };  
+  const titleRows = (title) => [[title],["Periode aktivitas", startDate + " s.d. " + endDate],["Saldo posisi per",endDate], ["Diekspor pada",new Date().toLocaleString("id-ID")],[]];  
+  
+  // Neraca Saldo: saldo kumulatif sampai tanggal akhir.  
+  const tbRows = [...titleRows("NERACA SALDO") , ["Kode Akun","Nama Akun","Kelompok","Debit","Kredit"]];  
+  let totalDebit = 0, totalCredit = 0;  
+  accounts.forEach(a => {  
+    const t = accountTotals(asOfJournals,a), net = t.debit - t.credit;  
+    const debit = Math.max(net,0), credit = Math.max(-net,0);  
+    totalDebit += debit; totalCredit += credit;  
+    tbRows.push([a.code,a.name,a.group,debit,credit]);  
+  });  
+  tbRows.push(["TOTAL","","",totalDebit,totalCredit]);  
+  addSheet("Neraca Saldo",tbRows,[16,30,20,18,18]);  
+  
+  // Laba Rugi: hanya transaksi di dalam rentang yang dipilih.  
+  const incomeRows = [...titleRows("LAPORAN LABA RUGI"),["Nama Akun Pendapatan","Jumlah"]];  
+  let totalRevenue=0,totalExpense=0;  
+  const revenues=[], expenses=[];  
+  accounts.forEach(a=>{  
+    const group=String(a.group||"").toLowerCase();  
+    const t=accountTotals(periodJournals,a);  
+    if(group.includes("pendapatan")) { const v=t.credit-t.debit; if(v!==0) revenues.push([a.name,v]); totalRevenue+=v; }  
+    if(group.includes("beban")) { const v=t.debit-t.credit; if(v!==0) expenses.push([a.name,v]); totalExpense+=v; }  
+  });  
+  incomeRows.push(...revenues,["TOTAL PENDAPATAN",totalRevenue],[],["Nama Akun Beban","Jumlah"],...expenses,["TOTAL BEBAN",totalExpense],[],[totalRevenue-totalExpense>=0?"LABA BERSIH":"RUGI BERSIH",Math.abs(totalRevenue-totalExpense)]);  
+  addSheet("Laba Rugi",incomeRows,[34,22]);  
+  
+  // Posisi Keuangan: seluruh saldo sampai dengan tanggal akhir, termasuk laba/rugi berjalan.  
+  const positionRows=[...titleRows("LAPORAN POSISI KEUANGAN"),["Kelompok","Nama Akun","Saldo"]];  
+  let totalAsset=0,totalLiability=0,totalEquity=0, revenueToDate=0,expenseToDate=0;  
+  const positionItems=[];  
+  accounts.forEach(a=>{  
+    const group=String(a.group||"").toLowerCase(), t=accountTotals(asOfJournals,a);  
+    if(group.includes("aset")||group.includes("aktiva")) { const v=t.debit-t.credit; totalAsset+=v; if(v!==0) positionItems.push(["ASET",a.name,v]); }  
+    else if(group.includes("liabilitas")||group.includes("kewajiban")||group.includes("utang")) { const v=t.credit-t.debit; totalLiability+=v; if(v!==0) positionItems.push(["LIABILITAS",a.name,v]); }  
+    else if(group.includes("ekuitas")||group.includes("modal")) { const v=t.credit-t.debit; totalEquity+=v; if(v!==0) positionItems.push(["EKUITAS",a.name,v]); }  
+    if(group.includes("pendapatan")) revenueToDate+=t.credit-t.debit;  
+    if(group.includes("beban")) expenseToDate+=t.debit-t.credit;  
+  });  
+  const currentResult=revenueToDate-expenseToDate;  
+  positionRows.push(...positionItems,["EKUITAS","Laba/Rugi Periode Berjalan",currentResult]);  
+  totalEquity+=currentResult;  
+  positionRows.push([], ["RINGKASAN","Jumlah"],["Total Aset",totalAsset],["Total Liabilitas",totalLiability],["Total Ekuitas",totalEquity],["Liabilitas + Ekuitas",totalLiability+totalEquity],["Selisih Aset - (Liabilitas + Ekuitas)",totalAsset-totalLiability-totalEquity]);  
+  addSheet("Posisi Keuangan",positionRows,[22,34,22]);  
+  
+  const coaRows=[...titleRows("DAFTAR AKUN (COA)"),["Kode Akun","Nama Akun","Kelompok","Saldo Normal"],...accounts.map(a=>[a.code,a.name,a.group,a.normal])];  
+  addSheet("Daftar Akun",coaRows,[16,30,22,18]);  
+  
+  const journalRows=[...titleRows("JURNAL UMUM"),["Tanggal","Referensi","Keterangan","Kode Akun","Nama Akun","Debit","Kredit"]];  
+  periodJournals.slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))).forEach(j=>(j.lines||[]).forEach(line=>journalRows.push([j.date,j.ref||"",j.desc||"",line.code||"",line.name||"",fmt(line.debit),fmt(line.credit)])));  
+  addSheet("Jurnal Umum",journalRows,[14,18,32,15,26,18,18]);  
+  
+  XLSX.writeFile(wb, "SiklusKu-Laporan-" + startDate + "-sampai-" + endDate + ".xlsx");  
+  status.textContent = "File Excel berhasil dibuat untuk periode " + startDate + " sampai " + endDate + ". Periksa folder Unduhan.";  
+  status.className = "message success";  
+}  
+document.getElementById("exportReportsExcel").addEventListener("click", exportReportsExcel);  
+const reportToday = localDate();  
+const reportMonthStart = reportToday.slice(0,8) + "01";  
+document.getElementById("reportStartDate").value = reportMonthStart;  
+document.getElementById("reportEndDate").value = reportToday;  
+  
+function renderLedgerOptions() {  
+  const select = document.getElementById("ledgerAccount");  
+  const previous = select.value;  
+  
+  select.replaceChildren();  
+  
+  accounts.forEach(account => {  
+    const option = document.createElement("option");  
+    option.value = account.id;  
+    option.textContent = account.code + " - " + account.name;  
+    select.appendChild(option);  
+  });  
+  
+  if (accounts.some(a => a.id === previous)) {  
+    select.value = previous;  
+  }  
+  
+  renderLedger();  
+}  
+  
+function renderLedger() {  
+  const select = document.getElementById("ledgerAccount");  
+  const rows = document.getElementById("ledgerRows");  
+  const empty = document.getElementById("ledgerEmpty");  
+  
+  if (!select || !rows || !empty) return;  
+  
+  rows.replaceChildren();  
+  
+  const account = accounts.find(a => a.id === select.value);  
+  
+  if (!account) {  
+    empty.textContent = "Belum ada akun untuk ditampilkan.";  
+    empty.style.display = "block";  
+    return;  
+  }  
+  
+  let saldo = 0;  
+  let count = 0;  
+  
+  const entries = [];  
+  
+  journals.forEach(journal => {  
+    journal.lines.forEach(line => {  
+      if (line.accountId === account.id) {  
+        entries.push({ journal, line });  
+      }  
+    });  
+  });  
+  
+  entries.sort((a, b) =>  
+    a.journal.date.localeCompare(b.journal.date)  
+  );  
+  
+  entries.forEach(({ journal, line }) => {  
+    saldo += account.normal === "Debit"  
+      ? line.debit - line.credit  
+      : line.credit - line.debit;  
+  
+    const tr = document.createElement("tr");  
+  
+    const values = [  
+      journal.date,  
+      journal.ref || "-",  
+      journal.desc,  
+      rupiah(line.debit),  
+      rupiah(line.credit),  
+      (saldo < 0 ? "-" : "") + rupiah(Math.abs(saldo))  
+    ];  
+  
+    values.forEach((value, index) => {  
+      const td = document.createElement("td");  
+      td.textContent = value;  
+  
+      if (index >= 3) td.className = "num";  
+  
+      tr.appendChild(td);  
+    });  
+  
+    rows.appendChild(tr);  
+    count++;  
+  });  
+  
+  empty.textContent = count  
+    ? "Saldo dihitung berdasarkan saldo normal akun."  
+    : "Belum ada transaksi untuk akun ini.";  
+  
+  empty.style.display = "block";  
+}  
+  
+document.getElementById("ledgerAccount")  
+  .addEventListener("change", renderLedger);  
+  
+  
+function renderTrialBalance() {  
+  const rows = document.getElementById("trialBalanceRows");  
+  if (!rows) return;  
+  
+  let totalDebit = 0;  
+  let totalCredit = 0;  
+  
+  rows.innerHTML = "";  
+  
+  accounts.forEach(account => {  
+    let debit = 0;  
+    let credit = 0;  
+  
+    journals.forEach(journal => {  
+      journal.lines.forEach(line => {  
+        if (String(line.accountId) === String(account.id)) {  
+          debit += Number(line.debit) || 0;  
+          credit += Number(line.credit) || 0;  
+        }  
+      });  
+    });  
+  
+    const saldo = debit - credit;  
+    const saldoDebit = Math.max(saldo, 0);  
+    const saldoCredit = Math.max(-saldo, 0);  
+  
+    totalDebit += saldoDebit;  
+    totalCredit += saldoCredit;  
+  
+    rows.innerHTML += `  
+      <tr>  
+        <td>${account.code}</td>  
+        <td>${account.name}</td>  
+        <td>${saldoDebit ? rupiah(saldoDebit) : "—"}</td>  
+        <td>${saldoCredit ? rupiah(saldoCredit) : "—"}</td>  
+      </tr>  
+    `;  
+  });  
+  
+  document.getElementById("trialBalanceDebit").textContent =  
+    rupiah(totalDebit);  
+  
+  document.getElementById("trialBalanceCredit").textContent =  
+    rupiah(totalCredit);  
+  
+  document.getElementById("trialBalanceStatus").textContent =  
+    totalDebit === totalCredit  
+      ? "Total debit dan kredit seimbang."  
+      : "Perhatian: total debit dan kredit belum seimbang.";  
+}  
+  
+  
+function renderIncomeStatement() {  
+  const revenueRows = document.getElementById("incomeRevenueRows");  
+  const expenseRows = document.getElementById("incomeExpenseRows");  
+  
+  if (!revenueRows || !expenseRows) return;  
+  
+  let totalRevenue = 0;  
+  let totalExpense = 0;  
+  
+  revenueRows.innerHTML = "";  
+  expenseRows.innerHTML = "";  
+  
+  accounts.forEach(account => {  
+    const group = String(account.group || "").toLowerCase();  
+  
+    let debit = 0;  
+    let credit = 0;  
+  
+    journals.forEach(journal => {  
+      journal.lines.forEach(line => {  
+        if (String(line.accountId) === String(account.id)) {  
+          debit += Number(line.debit) || 0;  
+          credit += Number(line.credit) || 0;  
+        }  
+      });  
+    });  
+  
+    if (group.includes("pendapatan")) {  
+      const balance = credit - debit;  
+  
+      if (balance !== 0) {  
+        revenueRows.innerHTML += `  
+          <tr>  
+            <td>${account.name}</td>  
+            <td>${rupiah(balance)}</td>  
+          </tr>  
+        `;  
+      }  
+  
+      totalRevenue += balance;  
+    }  
+  
+    if (group.includes("beban")) {  
+      const balance = debit - credit;  
+  
+      if (balance !== 0) {  
+        expenseRows.innerHTML += `  
+          <tr>  
+            <td>${account.name}</td>  
+            <td>${rupiah(balance)}</td>  
+          </tr>  
+        `;  
+      }  
+  
+      totalExpense += balance;  
+    }  
+  });  
+  
+  const netResult = totalRevenue - totalExpense;  
+  
+  document.getElementById("incomeRevenueTotal").textContent =  
+    rupiah(totalRevenue);  
+  
+  document.getElementById("incomeExpenseTotal").textContent =  
+    rupiah(totalExpense);  
+  
+  document.getElementById("incomeSummaryRevenue").textContent =  
+    rupiah(totalRevenue);  
+  
+  document.getElementById("incomeSummaryExpense").textContent =  
+    rupiah(totalExpense);  
+  
+  document.getElementById("incomeResultLabel").textContent =  
+    netResult >= 0 ? "Laba Bersih" : "Rugi Bersih";  
+  
+  document.getElementById("incomeNetResult").textContent =  
+    rupiah(Math.abs(netResult));  
+}  
+  
+  
+function renderBalanceSheet() {  
+  const assetRows = document.getElementById("bsAssetRows");  
+  const liabilityRows = document.getElementById("bsLiabilityRows");  
+  const equityRows = document.getElementById("bsEquityRows");  
+  
+  if (!assetRows || !liabilityRows || !equityRows) return;  
+  
+  let totalAsset = 0;  
+  let totalLiability = 0;  
+  let totalEquity = 0;  
+  
+  assetRows.innerHTML = "";  
+  liabilityRows.innerHTML = "";  
+  equityRows.innerHTML = "";  
+  
+  accounts.forEach(account => {  
+    const group = String(account.group || "").toLowerCase();  
+  
+    let debit = 0;  
+    let credit = 0;  
+  
+    journals.forEach(journal => {  
+      journal.lines.forEach(line => {  
+        if (String(line.accountId) === String(account.id)) {  
+          debit += Number(line.debit) || 0;  
+          credit += Number(line.credit) || 0;  
+        }  
+      });  
+    });  
+  
+    const isAsset = group.includes("aset") ||  
+                    group.includes("aktiva");  
+  
+    const isLiability = group.includes("liabilitas") ||  
+                        group.includes("kewajiban") ||  
+                        group.includes("utang");  
+  
+    const isEquity = group.includes("ekuitas") ||  
+                     group.includes("modal");  
+  
+    let balance = 0;  
+    let targetRows = null;  
+  
+    if (isAsset) {  
+      balance = debit - credit;  
+      targetRows = assetRows;  
+      totalAsset += balance;  
+    } else if (isLiability) {  
+      balance = credit - debit;  
+      targetRows = liabilityRows;  
+      totalLiability += balance;  
+    } else if (isEquity) {  
+      balance = credit - debit;  
+      targetRows = equityRows;  
+      totalEquity += balance;  
+    }  
+  
+    if (targetRows && balance !== 0) {  
+      targetRows.innerHTML += `  
+        <tr>  
+          <td>${account.name}</td>  
+          <td>${rupiah(balance)}</td>  
+        </tr>  
+      `;  
+    }  
+  });  
+  
+  // Tambahkan laba/rugi periode berjalan ke ekuitas.  
+  let revenue = 0;  
+  let expense = 0;  
+  
+  accounts.forEach(account => {  
+    const group = String(account.group || "").toLowerCase();  
+    let debit = 0;  
+    let credit = 0;  
+  
+    journals.forEach(journal => {  
+      journal.lines.forEach(line => {  
+        if (String(line.accountId) === String(account.id)) {  
+          debit += Number(line.debit) || 0;  
+          credit += Number(line.credit) || 0;  
+        }  
+      });  
+    });  
+  
+    if (group.includes("pendapatan")) {  
+      revenue += credit - debit;  
+    }  
+  
+    if (group.includes("beban")) {  
+      expense += debit - credit;  
+    }  
+  });  
+  
+  const netIncome = revenue - expense;  
+  totalEquity += netIncome;  
+  
+  if (netIncome !== 0) {  
+    equityRows.innerHTML += `  
+      <tr>  
+        <td>Laba/Rugi Periode Berjalan</td>  
+        <td>${rupiah(netIncome)}</td>  
+      </tr>  
+    `;  
+  }  
+  
+  const liabilityEquity = totalLiability + totalEquity;  
+  
+  document.getElementById("bsAssetTotal").textContent =  
+    rupiah(totalAsset);  
+  document.getElementById("bsLiabilityTotal").textContent =  
+    rupiah(totalLiability);  
+  document.getElementById("bsEquityTotal").textContent =  
+    rupiah(totalEquity);  
+  
+  document.getElementById("bsSummaryAsset").textContent =  
+    rupiah(totalAsset);  
+  document.getElementById("bsSummaryLiability").textContent =  
+    rupiah(totalLiability);  
+  document.getElementById("bsSummaryEquity").textContent =  
+    rupiah(totalEquity);  
+  document.getElementById("bsLiabilityEquity").textContent =  
+    rupiah(liabilityEquity);  
+  
+  const difference = totalAsset - liabilityEquity;  
+  
+  document.getElementById("bsStatus").textContent =  
+    Math.abs(difference) < 0.01  
+      ? "Seimbang"  
+      : "Selisih: " + rupiah(difference);  
+}  
+  
+    
+addJournalLine();  
+addJournalLine();  
+updateTotals();  
+  
+    
+  
+// Backup & pemulihan data lokal  
+let pendingBackupImport = null;  
+  
+function updateBackupSummary() {  
+  const box = document.getElementById("backupSummary");  
+  if (box) box.textContent = "Data perangkat ini: " + accounts.length +  
+    " akun dan " + journals.length + " transaksi jurnal.";  
+}  
+  
+function downloadJson(filename, data) {  
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json;charset=utf-8"});  
+  const url = URL.createObjectURL(blob);  
+  const link = document.createElement("a");  
+  link.href = url;  
+  link.download = filename;  
+  document.body.appendChild(link);  
+  link.click();  
+  link.remove();  
+  URL.revokeObjectURL(url);  
+}  
+  
+document.getElementById("exportBackup").addEventListener("click", () => {  
+  const backup = {  
+    app: "SiklusKu",  
+    formatVersion: 1,  
+    exportedAt: new Date().toISOString(),  
+    source: "local-device",  
+    accounts,  
+    journals  
+  };  
+  downloadJson("siklusku-backup-" + localDate() + ".json", backup);  
+  message("backupMessage", "Backup berhasil disiapkan. Pastikan file JSON masuk ke folder Unduhan.");  
+});  
+  
+document.getElementById("backupFile").addEventListener("change", async event => {  
+  pendingBackupImport = null;  
+  const restoreButton = document.getElementById("restoreBackup");  
+  const preview = document.getElementById("restorePreview");  
+  restoreButton.disabled = true;  
+  const file = event.target.files && event.target.files[0];  
+  if (!file) {  
+    preview.textContent = "Belum ada file dipilih.";  
+    return;  
+  }  
+  try {  
+    const parsed = JSON.parse(await file.text());  
+    if (!parsed || parsed.app !== "SiklusKu" || parsed.formatVersion !== 1 ||  
+        !Array.isArray(parsed.accounts) || !Array.isArray(parsed.journals)) {  
+      throw new Error("Format file tidak dikenali sebagai backup SiklusKu.");  
+    }  
+    const accountIds = new Set();  
+    const accountCodes = new Set();  
+    for (const a of parsed.accounts) {  
+      if (!a || a.id == null || !String(a.code || "").trim() ||  
+          !String(a.name || "").trim() || !String(a.group || "").trim() ||  
+          !["Debit","Kredit"].includes(a.normal)) {  
+        throw new Error("Ada data akun yang tidak lengkap.");  
+      }  
+      if (accountIds.has(String(a.id))) throw new Error("Ada ID akun duplikat dalam file.");  
+      if (accountCodes.has(String(a.code).toLowerCase())) throw new Error("Ada kode akun duplikat dalam file.");  
+      accountIds.add(String(a.id));  
+      accountCodes.add(String(a.code).toLowerCase());  
+    }  
+    for (const j of parsed.journals) {  
+      if (!j || j.id == null || !Array.isArray(j.lines) || !j.date || !j.desc) {  
+        throw new Error("Ada data jurnal yang tidak lengkap.");  
+      }  
+      for (const line of j.lines) {  
+        if (!line || !accountIds.has(String(line.accountId)) ||  
+            !Number.isFinite(Number(line.debit)) || !Number.isFinite(Number(line.credit))) {  
+          throw new Error("Ada baris jurnal yang tidak cocok dengan akun di file backup.");  
+        }  
+      }  
+    }  
+    pendingBackupImport = parsed;  
+    preview.textContent = "File valid: " + parsed.accounts.length + " akun dan " +  
+      parsed.journals.length + " transaksi jurnal. Waktu ekspor: " +  
+      (parsed.exportedAt || "tidak tercantum") + ". Memulihkan akan mengganti data perangkat ini.";  
+    restoreButton.disabled = false;  
+  } catch (error) {  
+    preview.textContent = "File tidak dapat digunakan: " + error.message;  
+  }  
+});  
+  
+document.getElementById("restoreBackup").addEventListener("click", () => {  
+  if (!pendingBackupImport) return;  
+  const ok = confirm("PERINGATAN: tindakan ini akan MENGGANTI seluruh COA dan jurnal pada perangkat ini dengan data dari file backup. Sudah ekspor backup perangkat ini terlebih dahulu dan yakin ingin lanjut?");  
+  if (!ok) return;  
+  
+  const oldAccounts = accounts;  
+  const oldJournals = journals;  
+  const nextAccounts = pendingBackupImport.accounts;  
+  const nextJournals = pendingBackupImport.journals;  
+  
+  if (!saveData(ACCOUNT_KEY, nextAccounts)) return;  
+  if (!saveData(JOURNAL_KEY, nextJournals)) {  
+    saveData(ACCOUNT_KEY, oldAccounts);  
+    saveData(JOURNAL_KEY, oldJournals);  
+    return;  
+  }  
+  
+  accounts = nextAccounts;  
+  journals = nextJournals;  
+  renderAccounts();  
+  renderJournals();  
+  renderLedgerOptions();  
+  renderTrialBalance();  
+  renderIncomeStatement();  
+  renderBalanceSheet();  
+  updateDashboardSummary();  
+  updateBackupSummary();  
+  message("backupMessage", "Pemulihan selesai. COA dan jurnal perangkat ini sudah diganti sesuai file backup.");  
+  document.getElementById("backupFile").value = "";  
+  document.getElementById("restorePreview").textContent = "Pemulihan selesai.";  
+  document.getElementById("restoreBackup").disabled = true;  
+  pendingBackupImport = null;  
+});  
+  
+updateBackupSummary();  
+  
+function updateDashboardSummary() {  
+  const net = [...document.querySelectorAll("#incomeNetResult")][0];  
+  const valueText = net ? net.textContent : "Rp0";  
+  const label = document.getElementById("incomeResultLabel");  
+  const out = document.getElementById("dashboardNetProfit");  
+  const outLabel = document.getElementById("dashboardProfitLabel");  
+  if (out) out.textContent = valueText;  
+  if (outLabel) outLabel.textContent = label ? "Balance " + label.textContent : "Balance Laba Bersih";  
+  const period = document.getElementById("dashboardPeriod");  
+  if (period) period.textContent = "DIPERBARUI " + new Date().toLocaleDateString("id-ID", {day:"2-digit", month:"short", year:"numeric"}).toUpperCase();  
+}  
+  
+function renderDashboardMonthlySummary() {  
+  const host = document.getElementById("dashMonthlySummary");  
+  if (!host || !Array.isArray(journals)) return;  
+  const months = new Map();  
+  journals.forEach(j => {  
+    const date = String(j.date || "");  
+    if (!/^\d{4}-\d{2}/.test(date)) return;  
+    const key = date.slice(0,7);  
+    const amount = Number(j.totalDebit || j.total || 0);  
+    months.set(key, (months.get(key) || 0) + (Number.isFinite(amount) ? amount : 0));  
+  });  
+  const entries = [...months.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);  
+  if (!entries.length) {  
+    host.innerHTML = '<p class="muted">Belum ada jurnal untuk diringkas. Ringkasan akan muncul setelah transaksi disimpan.</p>';  
+    return;  
+  }  
+  const max = Math.max(...entries.map(x=>x[1]),1);  
+  host.innerHTML = entries.map(([key,value]) => {  
+    const label = new Date(key + "-02T00:00:00").toLocaleDateString("id-ID",{month:"short",year:"2-digit"});  
+    const width = Math.max(2, value/max*100);  
+    return `<div class="dash-month-row"><span class="dash-month-label">${label}</span><div class="dash-month-track"><div class="dash-month-fill" style="width:${width}%"></div></div><span class="dash-month-value">${formatRupiah(value)}</span></div>`;  
+  }).join("");  
+}  
+const mobileMenuToggle = document.getElementById("mobileMenuToggle");  
+const mainNavigation = document.getElementById("mainNavigation");  
+mobileMenuToggle?.addEventListener("click", () => {  
+  const isOpen = mainNavigation?.classList.toggle("menu-open") || false;  
+  mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));  
+  mobileMenuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");  
+});  
+mainNavigation?.querySelectorAll("button[data-page]").forEach(button => button.addEventListener("click", () => {  
+  mainNavigation.classList.remove("menu-open");  
+  mobileMenuToggle?.setAttribute("aria-expanded", "false");  
+  mobileMenuToggle?.setAttribute("aria-label", "Buka menu navigasi");  
+}));  
+document.querySelectorAll("[data-dash-page]").forEach(button => button.addEventListener("click", () => {  
+  const target = button.getAttribute("data-dash-page");  
+  const navButton = document.querySelector('nav button[data-page="' + target + '"]');  
+  if (navButton) navButton.click();  
+}));  
+const dashDate = document.getElementById("dashDate");  
+if (dashDate) dashDate.value = localDate();  
+  
+function renderAllData() {  
+  renderAccounts();  
+  renderJournals();  
+  renderLedgerOptions();  
+  renderTrialBalance();  
+  renderIncomeStatement();  
+  renderBalanceSheet();  
+  updateBackupSummary();  
+  updateTotals();  
+  // Isi ulang dropdown setelah data COA dari cloud selesai dimuat.  
+  refreshAccountOptions();  
+  refreshCycleAccountOptions();  
+  renderCycles();  
+  updateDashboardJournalTools();  
+  renderDashboardMonthlySummary();  
+}  
+const dashDateInput = document.getElementById("dashDate");  
+if (dashDateInput && !dashDateInput.value) dashDateInput.value = new Date().toISOString().slice(0,10);  
+// Form transaksi cepat pada dashboard terhubung ke form Jurnal Umum yang tervalidasi.  
+function updateDashboardJournalTools() {  
+  // Isi dropdown dashboard langsung dari COA, tidak bergantung pada  
+  // dropdown jurnal yang mungkin dibuat sebelum data cloud selesai dimuat.  
+  fillAccountSelect(document.getElementById("dashDebitAccount"));  
+  fillAccountSelect(document.getElementById("dashCreditAccount"));  
+  const body = document.getElementById("dashRecentJournals");  
+  if (body && Array.isArray(journals)) {  
+    const recent = [...journals].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);  
+    body.innerHTML = recent.length ? recent.map(j => `<tr><td>${j.date || "—"}</td><td>${escapeHtml(j.description || j.desc || "—")}</td><td>${formatRupiah(j.totalDebit || j.total || 0)}</td></tr>`).join("") : '<tr><td colspan="3">Belum ada jurnal tersimpan.</td></tr>';  
+  }  
+}  
+document.getElementById("dashQuickJournalForm")?.addEventListener("submit", e => {  
+  e.preventDefault();  
+  const date = document.getElementById("dashDate").value;  
+  const desc = document.getElementById("dashDesc").value.trim();  
+  const amount = Number(document.getElementById("dashAmount").value);  
+  const debitId = document.getElementById("dashDebitAccount").value;  
+  const creditId = document.getElementById("dashCreditAccount").value;  
+  if (!date || !desc || !amount || amount <= 0 || !debitId || !creditId || debitId === creditId) {  
+    alert("Lengkapi transaksi dan pilih dua akun yang berbeda dengan nominal lebih dari nol."); return;  
+  }  
+  document.querySelector('nav button[data-page="journal"]')?.click();  
+  document.getElementById("jDate").value = date;  
+  document.getElementById("jDesc").value = desc;  
+  const lines = document.getElementById("journalLines");  
+  lines.replaceChildren();  
+  addJournalLine(); addJournalLine();  
+  const rows = [...lines.querySelectorAll(".line")];  
+  rows[0].querySelector(".account-select").value = debitId;  
+  rows[0].querySelector(".debit-input").value = String(amount);  
+  rows[1].querySelector(".account-select").value = creditId;  
+  rows[1].querySelector(".credit-input").value = String(amount);  
+  updateTotals();  
+  document.getElementById("journalForm").scrollIntoView({behavior:"smooth", block:"start"});  
+  const msg = document.getElementById("balanceStatus");  
+  if (msg) msg.textContent = "Transaksi dari dashboard sudah diisikan. Periksa lalu klik Simpan Jurnal.";  
+});  
+document.getElementById("dashOpenJournal")?.addEventListener("click", () => document.querySelector('nav button[data-page="journal"]')?.click());  
+  
+// Pasang listener auth sebelum memuat data agar sesi tidak terlewat saat halaman dibuka ulang.  
+let authInitializationDone = false;  
+let intentionalSignOut = false;  
+supabaseClient.auth.onAuthStateChange((event, session) => {  
+  // Jangan mengubah tampilan pada INITIAL_SESSION; initializeAuth yang mengatur bootstrap.  
+  if (event === "SIGNED_IN" && session && session.user) {  
+    // Biarkan satu bootstrap per user; panggilan sign-in dan listener tidak boleh balapan.  
+    queueMicrotask(() => {  
+      if (!currentUser || currentUser.id !== session.user.id || !activationPromise) {  
+        activateCloud(session.user).catch(err => {  
+          setCloudStatus("Gagal memuat data cloud: " + (err.message || "kesalahan"), true);  
+        });  
+      }  
+    });  
+  } else if (event === "SIGNED_OUT") {  
+    currentUser = null;  
+    clearTimeout(cloudSyncTimer);  
+    if (cloudChannel) {  
+      supabaseClient.removeChannel(cloudChannel);  
+      cloudChannel = null;  
+    }  
+    document.body.classList.remove("authenticated");  
+    document.getElementById("authWrap").style.display = "block";  
+    if (intentionalSignOut) {  
+      setCloudStatus("Kamu sudah keluar dari SiklusKu Cloud.");  
+      intentionalSignOut = false;  
+    }  
+  }  
+});  
+  
+(async function initializeAuth() {  
+  const { data, error } = await supabaseClient.auth.getSession();  
+  if (error) {  
+    authMessage("Tidak dapat memeriksa sesi: " + error.message, true);  
+    return;  
+  }  
+  if (data.session && data.session.user) {  
+    try {  
+      await activateCloud(data.session.user);  
+      authInitializationDone = true;  
+    } catch (err) {  
+      // Kegagalan memuat cloud tidak sama dengan logout; pertahankan sesi dan tampilkan status.  
+      setCloudStatus("Sesi masih aktif, tetapi data cloud gagal dimuat: " + (err.message || "kesalahan"), true);  
+    }  
+  } else {  
+    currentUser = null;  
+    document.body.classList.remove("authenticated");  
+    document.getElementById("authWrap").style.display = "block";  
+  }  
+})();  
+  
+</script>  </body>  
+</html>  
